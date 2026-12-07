@@ -4,12 +4,7 @@
 
 **Live (private) link:** https://drape.kilroyhere.workers.dev, invite code: ask the owner (set with `npx wrangler secret put INVITE_CODE`)
 
-It's deployed and working end to end except for one thing only you can do: **give the worker an image API key.** The keys in my build sandbox are injected by a proxy, so I could never copy one into Cloudflare. Pick one:
-
-1. **OpenRouter (recommended, everything tested on it):** create a key at openrouter.ai/keys, then
-   Cloudflare dashboard → Workers & Pages → **drape** → Settings → Variables and Secrets → Add → type *Secret*, name `OPENROUTER_API_KEY`, paste → Deploy.
-   (or: `npx wrangler secret put OPENROUTER_API_KEY` from this folder)
-2. **Runpod:** add `RUNPOD_API_KEY` the same way. Runpod's public endpoint `qwen-image-edit-2511` ($0.02/img) is wired up but **untested**: the Runpod key in my sandbox was rejected (`401 invalid api key`), so I couldn't run a single Runpod job. Without OpenRouter you also lose the auto "here's you" description; you fill height/build in by hand.
+Deployed and working end to end: `OPENROUTER_API_KEY` is set as a Worker secret. When you rotate the key, update it with `npx wrangler secret put OPENROUTER_API_KEY` (or in the dashboard: Workers & Pages → drape → Settings → Variables and Secrets). To use Runpod instead, add `RUNPOD_API_KEY` and set `PROVIDER=runpod`; that path is wired up but untested.
 
 Then on your phone: open the link → enter the code → **Allow access to photos** → select a lot of photos (Select All in an album is fine) → tap your face → keep the suggested photos → check "Here's you" → swipe.
 
