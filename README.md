@@ -2,12 +2,9 @@
 
 ## Morning checklist (about 3 minutes)
 
-**Status: offline.** The `workers.dev` URL is switched off and the generation queue is paused. To turn it back on:
-1. Run the new database migration once: `npx wrangler d1 execute drape --remote --file worker/migrations/0002_ratings.sql`
-2. Set `"workers_dev": true` in `wrangler.jsonc`, then run `npm run deploy`.
-3. Resume the queue: `npx wrangler queues resume-delivery drape-gen`.
-4. Set an invite code: `npx wrangler secret put INVITE_CODE`.
-5. Optional, to earn on clicks: `npx wrangler secret put AMAZON_TAG` (Amazon Associates tag) and `npx wrangler secret put SKIMLINKS_ID` (one Skimlinks signup covers most other stores). Links work without them; they just don't earn.
+**Status: online** at https://drape.kilroyhere.workers.dev (invite code required; it's the `INVITE_CODE` Worker secret). The ratings migration (`worker/migrations/0002_ratings.sql`) has been applied to the remote database. Optional, to earn on clicks: `npx wrangler secret put AMAZON_TAG` and `npx wrangler secret put SKIMLINKS_ID`.
+
+To take it offline again: set `"workers_dev": false` in `wrangler.jsonc`, run `npm run deploy`, then `npx wrangler queues pause-delivery drape-gen`.
 
 Deployed and working end to end: `OPENROUTER_API_KEY` is set as a Worker secret. When you rotate the key, update it with `npx wrangler secret put OPENROUTER_API_KEY` (or in the dashboard: Workers & Pages → drape → Settings → Variables and Secrets). To use Runpod instead, add `RUNPOD_API_KEY` and set `PROVIDER=runpod`; that path is wired up but untested.
 
