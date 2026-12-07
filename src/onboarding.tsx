@@ -263,7 +263,7 @@ export function ProfileFields({ profile, onChange }: { profile: Profile; onChang
     <div>
       <div class="field">
         <label>How we describe you <span class="faint">· edit if anything’s off (skin tone, hair, age)</span></label>
-        <textarea class="textarea" rows={2} maxLength={160} value={profile.description || ''}
+        <textarea class="textarea" rows={3} maxLength={160} value={profile.description || ''}
           placeholder="e.g. Late-20s South Asian man, warm medium-brown skin, short wavy black hair, light stubble"
           onInput={(e) => set('description', (e.target as HTMLTextAreaElement).value)} />
       </div>

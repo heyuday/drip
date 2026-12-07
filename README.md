@@ -1,5 +1,27 @@
 # drape: see yourself in it
 
+## Morning checklist (about 3 minutes)
+
+**Live (private) link:** https://drape.kilroyhere.workers.dev, invite code: ask the owner (set with `npx wrangler secret put INVITE_CODE`)
+
+It's deployed and working end to end except for one thing only you can do: **give the worker an image API key.** The keys in my build sandbox are injected by a proxy, so I could never copy one into Cloudflare. Pick one:
+
+1. **OpenRouter (recommended, everything tested on it):** create a key at openrouter.ai/keys, then
+   Cloudflare dashboard → Workers & Pages → **drape** → Settings → Variables and Secrets → Add → type *Secret*, name `OPENROUTER_API_KEY`, paste → Deploy.
+   (or: `npx wrangler secret put OPENROUTER_API_KEY` from this folder)
+2. **Runpod:** add `RUNPOD_API_KEY` the same way. Runpod's public endpoint `qwen-image-edit-2511` ($0.02/img) is wired up but **untested**: the Runpod key in my sandbox was rejected (`401 invalid api key`), so I couldn't run a single Runpod job. Without OpenRouter you also lose the auto "here's you" description; you fill height/build in by hand.
+
+Then on your phone: open the link → enter the code → **Allow access to photos** → select a lot of photos (Select All in an album is fine) → tap your face → keep the suggested photos → check "Here's you" → swipe.
+
+Things to know:
+- **Cost:** about $0.009 per image plus about $0.0005 once per user for the profile read. 100 swipes ≈ $1. Caps: 80 images per user per day and 600 per day in total (edit in `wrangler.jsonc`).
+- **What I spent overnight:** $0.66 on OpenRouter (model bake-off, test person, end-to-end tests). $0 on Runpod, because the key didn't work.
+- **Privacy:** testers' photos are scanned on their phone. Only the 1–6 they confirm are uploaded (KV), and "Delete my data" on the You tab removes everything. The site is `noindex` and gated by the invite code. To rotate the code: `npx wrangler secret put INVITE_CODE`.
+- **Want sharper likeness?** Set `IMAGE_MODEL` to `black-forest-labs/flux-3-image` (+3% likeness, 5× cost) and redeploy.
+- `docs/` has a screen tour (`screens.jpg`), sample outputs (`sample-looks.jpg`) and the model bake-off (`model-comparison.jpg`). The person in them is synthetic (AI-generated), not a real person.
+
+---
+
 A private prototype: you open a link on your phone and allow access to your photos. It finds which person is you, then shows a Tinder/Hinge-style feed of realistic photos of **you** wearing outfits made of real, buyable pieces. Swipe right on what you'd wear, left on what you wouldn't, and it learns your taste. Tap **Shop** to see and buy each piece.
 
 ## How it works
@@ -42,7 +64,15 @@ Phone (browser)                                  Cloudflare Worker "drape"      
 
 ## Catalog
 
-`catalog/looks.json` holds the curated looks (menswear + womenswear, including iconic ones like Cliff Booth's Hawaiian shirt). Each look has a garment-by-garment prompt, 2–3 everyday scenes and the real products with price and link. To add looks, edit the file and redeploy.
+`catalog/looks.json` has 90 curated looks (56 menswear, 34 womenswear, 371 real products):
+- **Iconic looks:** 13, including Cliff Booth, Steve McQueen, James Dean, Bond, Thomas Shelby, Carmy, Neo, Holly Golightly, Annie Hall, Carolyn Bessette and Princess Diana.
+- **Coverage:** every category and season. 52 looks include a hat or eyewear.
+- **Per look:** a garment-by-garment prompt, 2–3 everyday scenes, and items with brand, price and a link.
+- **Links:** they open the retailer's own site search for that exact product (verified per retailer). Where a retailer blocks bots, they open a Google Shopping search instead.
+- **Prices:** approximate list prices, December 2026.
+- **Known nits:** a few product names may be stale (J.Crew Ludlow, some Zara/COS generic names). The Peaky Blinders suit sold is two-piece while the look shows three. Abercrombie is over-represented because its listings were the easiest to verify.
+
+To add looks, edit the file and redeploy.
 
 ## Run locally
 
@@ -57,10 +87,14 @@ npx wrangler dev --local                # http://localhost:8787  (invite code fr
 ## Deploy
 
 ```bash
-npm run deploy
+npm run deploy        # vite build → upload dist/ to the STATIC KV namespace → wrangler deploy
 npx wrangler secret put OPENROUTER_API_KEY
 npx wrangler secret put INVITE_CODE
 ```
+
+The frontend is served from a KV namespace (`STATIC`) rather than Workers Static Assets. My sandbox's proxy broke the Assets upload handshake. With a normal login you could switch back to `assets`, but there's no need.
+
+Cloudflare resources: Worker `drape`, D1 `drape`, KV `drape-images`, KV `drape-static`.
 
 Runpod alternative: `npx wrangler secret put RUNPOD_API_KEY` plus `PROVIDER=runpod` in `wrangler.jsonc` vars. That uses the Runpod public endpoint `qwen-image-edit-2511` ($0.02/img). It's implemented but **untested**, because the Runpod key in my build environment was rejected.
 

@@ -1,4 +1,4 @@
-import looksData from '../catalog/sample.json'; // TEMP-SAMPLE
+import looksData from '../catalog/looks.json';
 import type { Env, Look, Profile } from './types';
 import { json, rid, today, getCookie } from './util';
 import { buildPrompt, generateImage, analyzePerson, provider, type RefImage } from './gen';

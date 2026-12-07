@@ -1,0 +1,4534 @@
+[
+  {
+    "id": "the-stuntman",
+    "title": "The Stuntman",
+    "inspo": "Cliff Booth, Once Upon a Time in Hollywood",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "casual"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Short-sleeve mustard-yellow Hawaiian aloha shirt with a muted red and cream floral print, worn unbuttoned and untucked over a plain white crewneck cotton tee; faded light-blue straight-leg denim jeans; tobacco-brown suede moccasin ankle boots with two side buttons; gold-rim aviator sunglasses with green lenses.",
+    "scenes": [
+      "leaning against a vintage convertible on a sun-bleached side street in late afternoon",
+      "standing outside a roadside diner in warm golden-hour light",
+      "walking along a dusty canyon road with hills behind"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "A&F Resort Shirt",
+        "brand": "Abercrombie & Fitch",
+        "price": 65,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=A%26F+Resort+Shirt"
+      },
+      {
+        "kind": "top",
+        "name": "Supima Cotton Crew Neck T-Shirt",
+        "brand": "Uniqlo",
+        "price": 24.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Supima+Cotton+Crew+Neck+T-Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "501 Original Fit Men's Jeans",
+        "brand": "Levi's",
+        "price": 79.5,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+501+Original+Fit+Men%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Men's Two Button Boot Hardsole",
+        "brand": "Minnetonka",
+        "price": 94.95,
+        "url": "https://www.google.com/search?tbm=shop&q=Minnetonka+Men%27s+Two+Button+Boot+Hardsole"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Aviator Classic RB3025",
+        "brand": "Ray-Ban",
+        "price": 183,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Aviator+Classic+RB3025"
+      }
+    ]
+  },
+  {
+    "id": "king-of-cool",
+    "title": "King of Cool",
+    "inspo": "Steve McQueen, 1960s off-duty style",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Brown textured wool-blend tweed sport coat with notch lapels, worn open over a fitted navy merino wool turtleneck; charcoal grey wool flannel trousers with a flat front and slight break; sand-colored suede desert boots; tortoiseshell folding sunglasses with brown lenses.",
+    "scenes": [
+      "standing on a cobblestone street outside a bookshop on a crisp autumn afternoon",
+      "leaning on a stone wall by a harbor on a grey, windy day",
+      "sitting at a sidewalk café table with an espresso"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Sport Coat",
+        "brand": "Abercrombie & Fitch",
+        "price": 190,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Sport+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Turtleneck Sweater",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Turtleneck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Ludlow Slim-fit suit pant in Italian wool flannel",
+        "brand": "J.Crew",
+        "price": 248,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Ludlow+Slim-fit+suit+pant+in+Italian+wool+flannel"
+      },
+      {
+        "kind": "shoes",
+        "name": "Desert Boot",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Desert+Boot"
+      },
+      {
+        "kind": "eyewear",
+        "name": "714SM Steve McQueen Folding Sunglasses",
+        "brand": "Persol",
+        "price": 452,
+        "url": "https://www.google.com/search?tbm=shop&q=Persol+714SM+Steve+McQueen+Folding+Sunglasses"
+      }
+    ]
+  },
+  {
+    "id": "rebel-red",
+    "title": "Rebel Red",
+    "inspo": "James Dean, Rebel Without a Cause",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "casual",
+      "streetwear"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Bright cherry-red cotton Harrington jacket with ribbed cuffs and hem and a stand-up collar flipped up, zipped halfway over a crisp white crewneck tee; dark rigid indigo straight-leg jeans with a single cuffed hem; black leather engineer boots with buckled straps.",
+    "scenes": [
+      "leaning against a brick wall in a quiet alley at dusk",
+      "standing by a gas station pump on an empty two-lane highway",
+      "walking down a small-town main street on a cool spring evening"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "G9 Harrington Jacket",
+        "brand": "Baracuta",
+        "price": 499,
+        "url": "https://us.baracuta.com/search?q=G9+Harrington+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Slub Curved Hem Tee",
+        "brand": "Buck Mason",
+        "price": 40,
+        "url": "https://www.buckmason.com/search?q=Slub+Curved+Hem+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "501 Original Fit Men's Jeans",
+        "brand": "Levi's",
+        "price": 79.5,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+501+Original+Fit+Men%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Engineer 12R",
+        "brand": "Frye",
+        "price": 498,
+        "url": "https://www.thefryecompany.com/search?q=Engineer+12R"
+      }
+    ]
+  },
+  {
+    "id": "double-o-navy",
+    "title": "Double-O Navy",
+    "inspo": "James Bond, Daniel Craig era",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "formal",
+      "office"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Slim-cut navy wool two-piece suit with notch lapels and narrow trousers worn with no break; crisp white poplin dress shirt with a spread collar; slim navy silk grenadine tie; white linen pocket square folded flat; polished black calfskin cap-toe oxford shoes.",
+    "scenes": [
+      "walking across a marble hotel lobby in soft evening light",
+      "standing on a stone terrace overlooking a lake at dusk",
+      "stepping out of a black car in front of a city building at night"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Navy Perennial Tailored Fit Havana Suit",
+        "brand": "Suitsupply",
+        "price": 599,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Navy+Perennial+Tailored+Fit+Havana+Suit"
+      },
+      {
+        "kind": "top",
+        "name": "White Poplin Slim Fit Shirt",
+        "brand": "Suitsupply",
+        "price": 99,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+White+Poplin+Slim+Fit+Shirt"
+      },
+      {
+        "kind": "accessory",
+        "name": "Navy Grenadine Tie",
+        "brand": "Suitsupply",
+        "price": 79,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Navy+Grenadine+Tie"
+      },
+      {
+        "kind": "shoes",
+        "name": "Park Avenue Cap-Toe Oxford",
+        "brand": "Allen Edmonds",
+        "price": 425,
+        "url": "https://www.google.com/search?tbm=shop&q=Allen+Edmonds+Park+Avenue+Cap-Toe+Oxford"
+      }
+    ]
+  },
+  {
+    "id": "shelby-tweed",
+    "title": "Shelby Tweed",
+    "inspo": "Thomas Shelby, Peaky Blinders",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "smart-casual",
+      "formal"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Dark brown herringbone wool three-piece suit with a buttoned matching waistcoat and slim trousers; collarless white cotton band-collar shirt fastened to the top button with no tie; charcoal grey wool flat cap; black smooth-leather lace-up ankle boots.",
+    "scenes": [
+      "standing on a wet cobblestone street outside an old brick pub",
+      "walking along a canal towpath on a foggy morning",
+      "leaning in a doorway of a wood-paneled bar"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Mid Brown Herringbone Tailored Fit Milano Suit",
+        "brand": "Suitsupply",
+        "price": 899,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Mid+Brown+Herringbone+Tailored+Fit+Milano+Suit"
+      },
+      {
+        "kind": "top",
+        "name": "Band Collar Oxford Shirt",
+        "brand": "Todd Snyder",
+        "price": 148,
+        "url": "https://www.google.com/search?tbm=shop&q=Todd+Snyder+Band+Collar+Oxford+Shirt"
+      },
+      {
+        "kind": "hat",
+        "name": "Wool 504",
+        "brand": "Kangol",
+        "price": 65,
+        "url": "https://kangol.com/search?q=Wool+504"
+      },
+      {
+        "kind": "shoes",
+        "name": "1460 Smooth Leather Lace Up Boots",
+        "brand": "Dr. Martens",
+        "price": 170,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+1460+Smooth+Leather+Lace+Up+Boots"
+      }
+    ]
+  },
+  {
+    "id": "yes-chef",
+    "title": "Yes, Chef",
+    "inspo": "Carmy Berzatto, The Bear",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Plain white heavyweight loopwheeled cotton crewneck tee with a classic fit; indigo-blue denim bib apron tied at the waist with long straps; straight-leg black cotton canvas work pants; black glossy slip-on kitchen clogs.",
+    "scenes": [
+      "standing in a small restaurant kitchen with stainless steel counters",
+      "leaning against the back door of a restaurant on a city alley",
+      "sitting on an upturned crate outside a café after closing"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "215 Loopwheeled Classic Fit Midweight T-Shirt",
+        "brand": "Merz b. Schwanen",
+        "price": 105,
+        "url": "https://www.merzbschwanen.com/search?q=215+Loopwheeled+Classic+Fit+Midweight+T-Shirt"
+      },
+      {
+        "kind": "accessory",
+        "name": "Essential Apron",
+        "brand": "Hedley & Bennett",
+        "price": 75,
+        "url": "https://www.hedleyandbennett.com/search?q=Essential+Apron"
+      },
+      {
+        "kind": "bottom",
+        "name": "Simple Pant",
+        "brand": "Carhartt WIP",
+        "price": 118,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Simple+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Profi-Birki Polyurethane",
+        "brand": "Birkenstock",
+        "price": 93,
+        "url": "https://www.birkenstock.com/us/search?q=Profi-Birki+Polyurethane"
+      }
+    ]
+  },
+  {
+    "id": "the-operator",
+    "title": "The Operator",
+    "inspo": "Neo, The Matrix",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "streetwear",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Ankle-length black wool-blend coat with a fitted waist and long single-breasted front, worn open; slim black merino crewneck sweater; slim black tapered trousers; chunky black leather lace-up combat boots; small oval black-frame sunglasses with dark lenses.",
+    "scenes": [
+      "standing on a rain-slick downtown street at night under streetlights",
+      "walking up subway stairs into a city plaza",
+      "leaning against a concrete pillar in a parking garage"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool Blend Long Coat",
+        "brand": "Zara",
+        "price": 199,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Wool+Blend+Long+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Crew Neck Sweater",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Crew+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Smart Ankle Pants",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Smart+Ankle+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Jadon Boot Smooth Leather Platforms",
+        "brand": "Dr. Martens",
+        "price": 210,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+Jadon+Boot+Smooth+Leather+Platforms"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Oval RB3547",
+        "brand": "Ray-Ban",
+        "price": 189,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Oval+RB3547"
+      }
+    ]
+  },
+  {
+    "id": "cable-knit-heir",
+    "title": "Cable-Knit Heir",
+    "inspo": "Ransom Drysdale, Knives Out",
+    "gender": "men",
+    "categories": [
+      "iconic",
+      "casual",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Chunky cream cable-knit cotton crewneck sweater in a relaxed fit with slightly pushed-up sleeves; slim stone-colored cotton chinos with a tapered leg; dark brown suede Chelsea boots; long camel wool-blend overcoat worn open.",
+    "scenes": [
+      "walking up the gravel drive of a New England country house in autumn",
+      "standing on a leaf-covered lawn under grey skies",
+      "sitting on the steps of a porch with a coffee mug"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "100% Cotton Cable Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Cable+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Slim-Fit Chino Pants",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Slim-Fit+Chino+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Duke Chelsea Boot",
+        "brand": "Thursday Boot Company",
+        "price": 199,
+        "url": "https://thursdayboots.com/search?q=Duke"
+      },
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Long Mac Coat",
+        "brand": "Abercrombie & Fitch",
+        "price": 240,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Long+Mac+Coat"
+      }
+    ]
+  },
+  {
+    "id": "black-tie",
+    "title": "Black Tie",
+    "gender": "men",
+    "categories": [
+      "formal",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Black wool tuxedo with satin peak lapels and matching trousers with a satin side stripe; white pleated-front tuxedo shirt with a turndown collar; black silk self-tie bow tie; polished black patent leather oxford shoes.",
+    "scenes": [
+      "standing at the top of a grand staircase at an evening gala",
+      "on a hotel balcony with city lights in the background",
+      "walking through the entrance of a theater at night"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Ludlow Slim-fit tuxedo jacket in Italian wool",
+        "brand": "J.Crew",
+        "price": 575,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Ludlow+Slim-fit+tuxedo+jacket+in+Italian+wool"
+      },
+      {
+        "kind": "suit",
+        "name": "Ludlow Slim-fit tuxedo pant in Italian wool",
+        "brand": "J.Crew",
+        "price": 248,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Ludlow+Slim-fit+tuxedo+pant+in+Italian+wool"
+      },
+      {
+        "kind": "accessory",
+        "name": "Black Silk Bow Tie",
+        "brand": "Suitsupply",
+        "price": 69,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Black+Silk+Bow+Tie"
+      },
+      {
+        "kind": "shoes",
+        "name": "Park Avenue Cap-Toe Oxford",
+        "brand": "Allen Edmonds",
+        "price": 425,
+        "url": "https://www.google.com/search?tbm=shop&q=Allen+Edmonds+Park+Avenue+Cap-Toe+Oxford"
+      }
+    ]
+  },
+  {
+    "id": "midnight-velvet",
+    "title": "Midnight Velvet",
+    "gender": "men",
+    "categories": [
+      "formal",
+      "date-night"
+    ],
+    "seasons": [
+      "winter",
+      "fall"
+    ],
+    "outfit_prompt": "Deep navy cotton velvet shawl-collar dinner jacket, single button fastened; fitted black merino wool turtleneck instead of a shirt; slim black tailored trousers with a sharp crease; black leather penny loafers worn with black socks.",
+    "scenes": [
+      "standing by a fireplace at a holiday party",
+      "sitting in a red leather booth at a dimly lit cocktail bar",
+      "walking past a lit-up shop window on a winter night"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Crosby Classic-fit shawl-collar dinner jacket in velvet",
+        "brand": "J.Crew",
+        "price": 448,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Crosby+Classic-fit+shawl-collar+dinner+jacket+in+velvet"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Turtleneck Sweater",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Turtleneck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Smart Ankle Pants",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Smart+Ankle+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Larson Weejuns Penny Loafer",
+        "brand": "G.H. Bass",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=G.H.+Bass+Larson+Weejuns+Penny+Loafer"
+      }
+    ]
+  },
+  {
+    "id": "garden-wedding",
+    "title": "Garden Wedding",
+    "gender": "men",
+    "categories": [
+      "formal",
+      "vacation"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Light sand-beige linen herringbone suit with a soft unstructured jacket and relaxed trousers; crisp white linen shirt with the collar open and no tie; tan suede penny loafers worn without socks; tortoiseshell browline sunglasses.",
+    "scenes": [
+      "standing under an olive tree at an outdoor wedding",
+      "walking along a vineyard path in warm afternoon sun",
+      "leaning on a stone balustrade overlooking the sea"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Crosby Classic-fit suit jacket in linen herringbone twill",
+        "brand": "J.Crew",
+        "price": 498,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Crosby+Classic-fit+suit+jacket+in+linen+herringbone+twill"
+      },
+      {
+        "kind": "suit",
+        "name": "Crosby Classic-fit suit pant in linen herringbone twill",
+        "brand": "J.Crew",
+        "price": 248,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Crosby+Classic-fit+suit+pant+in+linen+herringbone+twill"
+      },
+      {
+        "kind": "top",
+        "name": "Premium Linen Shirt",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Premium+Linen+Shirt"
+      },
+      {
+        "kind": "shoes",
+        "name": "Randolph Penny Loafer",
+        "brand": "Allen Edmonds",
+        "price": 395,
+        "url": "https://www.google.com/search?tbm=shop&q=Allen+Edmonds+Randolph+Penny+Loafer"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Clubmaster Classic RB3016",
+        "brand": "Ray-Ban",
+        "price": 191,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Clubmaster+Classic+RB3016"
+      }
+    ]
+  },
+  {
+    "id": "charcoal-guest",
+    "title": "Charcoal Guest",
+    "gender": "men",
+    "categories": [
+      "formal",
+      "office"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Charcoal grey wool two-piece suit with a two-button jacket and slim trousers; pale blue dress shirt with a semi-spread collar; burgundy silk tie in a small knot; dark brown leather cap-toe oxfords with a medallion.",
+    "scenes": [
+      "standing outside a stone church on an overcast afternoon",
+      "walking through a hotel corridor with warm lighting",
+      "standing at a cocktail reception holding a glass"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Charcoal Tailored Fit Lazio Suit",
+        "brand": "Suitsupply",
+        "price": 599,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Charcoal+Tailored+Fit+Lazio+Suit"
+      },
+      {
+        "kind": "top",
+        "name": "Light Blue Twill Slim Fit Shirt",
+        "brand": "Suitsupply",
+        "price": 99,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Light+Blue+Twill+Slim+Fit+Shirt"
+      },
+      {
+        "kind": "accessory",
+        "name": "Burgundy Silk Tie",
+        "brand": "Suitsupply",
+        "price": 79,
+        "url": "https://www.google.com/search?tbm=shop&q=Suitsupply+Burgundy+Silk+Tie"
+      },
+      {
+        "kind": "shoes",
+        "name": "Strand Cap-Toe Oxford",
+        "brand": "Allen Edmonds",
+        "price": 425,
+        "url": "https://www.google.com/search?tbm=shop&q=Allen+Edmonds+Strand+Cap-Toe+Oxford"
+      }
+    ]
+  },
+  {
+    "id": "double-breasted",
+    "title": "Double-Breasted",
+    "gender": "men",
+    "categories": [
+      "formal",
+      "date-night",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Relaxed chocolate-brown double-breasted wool-blend jacket with wide peak lapels, buttoned; cream ribbed cotton roll-neck sweater underneath; matching brown high-rise pleated trousers with a straight, full leg and a soft break; dark brown suede penny loafers with dark socks.",
+    "scenes": [
+      "walking through an old European town square on a cold afternoon",
+      "standing at a wine bar counter in warm light",
+      "sitting on a bench in a museum gallery"
+    ],
+    "items": [
+      {
+        "kind": "suit",
+        "name": "Kenmare Relaxed-fit double-breasted suit jacket in Scottish lambswool blend",
+        "brand": "J.Crew",
+        "price": 798,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Kenmare+Relaxed-fit+double-breasted+suit+jacket+in+Scottish+lambswool+blend"
+      },
+      {
+        "kind": "top",
+        "name": "100% Cotton Waffle Roll Neck Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Waffle+Roll+Neck+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Pleated Hybrid-Waist Trouser",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Pleated+Hybrid-Waist+Trouser"
+      },
+      {
+        "kind": "shoes",
+        "name": "Larson Weejuns Penny Loafer",
+        "brand": "G.H. Bass",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=G.H.+Bass+Larson+Weejuns+Penny+Loafer"
+      }
+    ]
+  },
+  {
+    "id": "monday-oxford",
+    "title": "Monday Oxford",
+    "gender": "men",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Light blue cotton oxford button-down shirt, slim fit, tucked in with the top button open; navy slim-fit cotton chinos; brown leather belt; dark brown leather penny loafers; clear-and-tortoise rectangular optical glasses.",
+    "scenes": [
+      "walking through a bright open-plan office with plants",
+      "standing on a city sidewalk with a coffee cup on a weekday morning",
+      "sitting at a conference table near large windows"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Oxford Slim Shirt",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Oxford+Slim+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Performance Chino",
+        "brand": "Everlane",
+        "price": 68,
+        "url": "https://www.everlane.com/search?q=The+Performance+Chino"
+      },
+      {
+        "kind": "shoes",
+        "name": "Larson Weejuns Penny Loafer",
+        "brand": "G.H. Bass",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=G.H.+Bass+Larson+Weejuns+Penny+Loafer"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Haskell",
+        "brand": "Warby Parker",
+        "price": 95,
+        "url": "https://www.google.com/search?tbm=shop&q=Warby+Parker+Haskell"
+      }
+    ]
+  },
+  {
+    "id": "friday-knit",
+    "title": "Friday Knit",
+    "gender": "men",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Heather grey merino wool crewneck sweater layered over a white oxford shirt with the collar points out; charcoal slim-tapered ankle trousers; dark brown suede chukka boots; round tortoiseshell optical frames.",
+    "scenes": [
+      "walking past a row of brownstones on a cool morning",
+      "standing in a minimalist office lobby",
+      "sitting at a library table with a laptop"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Crew Neck Sweater",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Crew+Neck+Sweater"
+      },
+      {
+        "kind": "top",
+        "name": "Broken-in organic cotton oxford shirt",
+        "brand": "J.Crew",
+        "price": 98,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Broken-in+organic+cotton+oxford+shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Smart Ankle Pants",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Smart+Ankle+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Desert Boot",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Desert+Boot"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "commuter",
+    "title": "The Commuter",
+    "gender": "men",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Navy lightweight quilted down jacket with a stand collar, zipped over a grey knit quarter-zip sweater with the zip slightly open; navy slim stretch cotton chinos with a tapered ankle; grey suede-and-mesh retro running sneakers with white midsoles.",
+    "scenes": [
+      "walking onto a train platform on a chilly morning",
+      "crossing a bike lane in a busy downtown street",
+      "standing outside a glass office tower"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Ultra Light Down Jacket",
+        "brand": "Uniqlo",
+        "price": 79.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Ultra+Light+Down+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Quarter-Zip Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Quarter-Zip+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Performance Chino",
+        "brand": "Everlane",
+        "price": 68,
+        "url": "https://www.everlane.com/search?q=The+Performance+Chino"
+      },
+      {
+        "kind": "shoes",
+        "name": "Made in USA 990v6",
+        "brand": "New Balance",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+Made+in+USA+990v6"
+      }
+    ]
+  },
+  {
+    "id": "winter-office",
+    "title": "Winter Office",
+    "gender": "men",
+    "categories": [
+      "office",
+      "formal"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Long dark charcoal wool-blend mac coat falling below the knee with the collar turned up; fitted black merino wool turtleneck; mid-grey relaxed straight wool-blend trousers with a flat front; black smooth leather Chelsea boots; dark grey ribbed knit beanie.",
+    "scenes": [
+      "walking along a snowy city sidewalk past shop windows",
+      "standing at a crosswalk on a grey winter morning",
+      "holding a coffee outside a train station"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Long Mac Coat",
+        "brand": "Abercrombie & Fitch",
+        "price": 240,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Long+Mac+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Turtleneck Sweater",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Turtleneck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Menswear Relaxed Straight Trouser",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Menswear+Relaxed+Straight+Trouser"
+      },
+      {
+        "kind": "shoes",
+        "name": "2976 Smooth Leather Chelsea Boots",
+        "brand": "Dr. Martens",
+        "price": 170,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+2976+Smooth+Leather+Chelsea+Boots"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "sport-coat-tee",
+    "title": "Weekday Blazer",
+    "gender": "men",
+    "categories": [
+      "office",
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Navy wool-blend unstructured sport coat with notch lapels, worn open over a heavyweight white crewneck tee; tan straight-leg cotton chinos with a clean hem; clean white leather minimalist low-top sneakers with no visible branding; thin brown leather watch strap.",
+    "scenes": [
+      "walking through a sunny courtyard of a modern office campus",
+      "sitting on a café terrace with a laptop",
+      "standing in a gallery with white walls"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Sport Coat",
+        "brand": "Abercrombie & Fitch",
+        "price": 190,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Sport+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "90s Straight Chino",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=90s+Straight+Chino"
+      },
+      {
+        "kind": "shoes",
+        "name": "Achilles Low",
+        "brand": "Common Projects",
+        "price": 425,
+        "url": "https://www.google.com/search?tbm=shop&q=Common+Projects+Achilles+Low"
+      }
+    ]
+  },
+  {
+    "id": "quarter-zip",
+    "title": "Quarter-Zip Tuesday",
+    "gender": "men",
+    "categories": [
+      "office",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Oatmeal knit quarter-zip sweater with the zip slightly open, layered over a light blue oxford button-down shirt with the collar showing; olive-khaki slim-fit cotton chinos; brown suede moccasin-toe lace-up shoes with thick natural crepe soles.",
+    "scenes": [
+      "walking through a leafy office park in autumn",
+      "standing by a window in a co-working space",
+      "picking up a coffee at a neighborhood café"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Quarter-Zip Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Quarter-Zip+Sweater"
+      },
+      {
+        "kind": "top",
+        "name": "Oxford Slim Shirt",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Oxford+Slim+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Slim-Fit Chino Pants",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Slim-Fit+Chino+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Wallabee",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Wallabee"
+      }
+    ]
+  },
+  {
+    "id": "suede-weekend",
+    "title": "Suede Weekend",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Light tan suede-texture zip trucker jacket worn open over a white heavyweight crewneck tee; dark indigo straight-leg selvedge jeans with a small cuff; brown leather moc-toe work boots with white wedge soles.",
+    "scenes": [
+      "browsing a weekend farmers market on a crisp morning",
+      "leaning on a wooden fence at a countryside farm stand",
+      "walking through a park with autumn leaves"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Easy Faux Suede Zip Trucker Jacket",
+        "brand": "Abercrombie & Fitch",
+        "price": 150,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Easy+Faux+Suede+Zip+Trucker+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "Stretch Selvedge Slim-Fit Jeans",
+        "brand": "Uniqlo",
+        "price": 59.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Stretch+Selvedge+Slim-Fit+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Classic Moc #875",
+        "brand": "Red Wing",
+        "price": 330,
+        "url": "https://www.redwingshoes.com/search?q=Classic+Moc+875"
+      }
+    ]
+  },
+  {
+    "id": "chore-coat",
+    "title": "The Chore Coat",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Brown cotton canvas chore coat with a corduroy collar and patch pockets, worn open over a cream waffle-knit henley; dark brown straight-leg cotton work pants; rust-brown suede desert boots; thin black round optical glasses.",
+    "scenes": [
+      "sitting on the tailgate of a pickup truck at a lake",
+      "walking through a hardware store aisle",
+      "standing in a sunny community garden"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Michigan Coat",
+        "brand": "Carhartt WIP",
+        "price": 198,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Michigan+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Classic Waffle Henley",
+        "brand": "Abercrombie & Fitch",
+        "price": 55,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Classic+Waffle+Henley"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Workwear Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Workwear+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Desert Boot",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Desert+Boot"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "camel-sunday",
+    "title": "Camel Sunday",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "streetwear"
+    ],
+    "seasons": [
+      "winter",
+      "fall"
+    ],
+    "outfit_prompt": "Long camel wool-blend mac coat worn open over a heather grey heavyweight pullover hoodie with the hood out over the collar; light-wash relaxed straight jeans with a clean hem; clean white leather low-top sneakers with a green heel tab.",
+    "scenes": [
+      "walking through a city park on a sunny winter morning",
+      "standing outside a bakery with a paper bag",
+      "crossing a quiet bridge over a river"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Long Mac Coat",
+        "brand": "Abercrombie & Fitch",
+        "price": 240,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Long+Mac+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Reverse Weave Hoodie Sweatshirt",
+        "brand": "Champion",
+        "price": 70,
+        "url": "https://www.champion.com/search?q=Reverse+Weave+Hoodie+Sweatshirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Stan Smith Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Stan+Smith+Shoes"
+      }
+    ]
+  },
+  {
+    "id": "cardigan-club",
+    "title": "Cardigan Club",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Navy-and-cream striped heavyweight cotton cardigan, buttoned halfway, over a white oxford button-down shirt with the collar out; charcoal relaxed baggy pleated wool-blend trousers; burgundy leather penny loafers worn with white ribbed socks.",
+    "scenes": [
+      "browsing records in a vintage record shop",
+      "sitting at a window seat in a cozy café",
+      "walking down a tree-lined residential street in autumn"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Heritage Heavyweight Cardigan",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Heritage+Heavyweight+Cardigan"
+      },
+      {
+        "kind": "top",
+        "name": "Broken-in organic cotton oxford shirt",
+        "brand": "J.Crew",
+        "price": 98,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Broken-in+organic+cotton+oxford+shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Menswear Baggy Trouser",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Menswear+Baggy+Trouser"
+      },
+      {
+        "kind": "shoes",
+        "name": "Larson Weejuns Penny Loafer",
+        "brand": "G.H. Bass",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=G.H.+Bass+Larson+Weejuns+Penny+Loafer"
+      }
+    ]
+  },
+  {
+    "id": "knit-polo-supper",
+    "title": "Knit Polo Supper",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Cream textured knit short-sleeve polo with an open buttonless johnny collar, tucked into high-rise black pleated trousers with a straight leg; slim black leather belt; black leather horsebit loafers; thin gold chain necklace resting at the collarbone.",
+    "scenes": [
+      "sitting at a candlelit outdoor restaurant table",
+      "walking along a harbor promenade at sunset",
+      "standing at a rooftop bar with city views"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Textured Knit Polo Shirt",
+        "brand": "Zara",
+        "price": 45.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Textured+Knit+Polo+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Pleated Trousers",
+        "brand": "Zara",
+        "price": 59.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Pleated+Trousers"
+      },
+      {
+        "kind": "shoes",
+        "name": "Horsebit Loafer",
+        "brand": "Massimo Dutti",
+        "price": 169,
+        "url": "https://www.massimodutti.com/us/search?term=Horsebit+Loafer"
+      },
+      {
+        "kind": "accessory",
+        "name": "Bold Chain Necklace",
+        "brand": "Mejuri",
+        "price": 195,
+        "url": "https://mejuri.com/search?q=Bold+Chain+Necklace"
+      }
+    ]
+  },
+  {
+    "id": "rugby-saturday",
+    "title": "Rugby Saturday",
+    "gender": "men",
+    "categories": [
+      "smart-casual",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Light brown and cream knit rugby-style sweater polo with a white collar and placket; stone-colored straight-leg cotton chinos with a slight break; off-white canvas high-top sneakers with black trim and rubber toe caps; dark green washed canvas baseball cap.",
+    "scenes": [
+      "watching a game from the sidelines of a grassy field",
+      "walking across a college quad on a crisp morning",
+      "sitting on a picnic blanket in a park"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Rugby Sweater Polo",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Rugby+Sweater+Polo"
+      },
+      {
+        "kind": "bottom",
+        "name": "90s Straight Chino",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=90s+Straight+Chino"
+      },
+      {
+        "kind": "shoes",
+        "name": "Chuck 70 Vintage Canvas",
+        "brand": "Converse",
+        "price": 90,
+        "url": "https://www.google.com/search?tbm=shop&q=Converse+Chuck+70+Vintage+Canvas"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "weekend-uniform",
+    "title": "Weekend Uniform",
+    "gender": "men",
+    "categories": [
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Heather grey heavyweight crewneck tee with a slightly boxy fit and short sleeves; mid-blue classic straight-leg button-fly jeans with natural fading; grey suede-and-mesh retro running sneakers with white midsoles; dark blue washed canvas baseball cap.",
+    "scenes": [
+      "walking a dog through a leafy neighborhood on a Saturday morning",
+      "carrying groceries out of a corner market",
+      "sitting on a stoop with a coffee"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "501 Original Fit Men's Jeans",
+        "brand": "Levi's",
+        "price": 79.5,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+501+Original+Fit+Men%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Made in USA 990v6",
+        "brand": "New Balance",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+Made+in+USA+990v6"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "flannel-season",
+    "title": "Flannel Season",
+    "gender": "men",
+    "categories": [
+      "casual",
+      "outdoor"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Red-and-black buffalo-check cotton flannel shirt worn open over a cream waffle-knit henley; dark rinse straight-leg jeans with a small cuff; amber-brown leather cap-toe lace-up work boots with stacked soles; charcoal ribbed acrylic watch beanie.",
+    "scenes": [
+      "standing by a stacked woodpile outside a cabin",
+      "walking through a pumpkin patch on a cloudy afternoon",
+      "sitting on a porch swing with a mug"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Flannel Checked Shirt",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Flannel+Checked+Shirt"
+      },
+      {
+        "kind": "top",
+        "name": "Classic Waffle Henley",
+        "brand": "Abercrombie & Fitch",
+        "price": 55,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Classic+Waffle+Henley"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Iron Ranger #8111",
+        "brand": "Red Wing",
+        "price": 349.99,
+        "url": "https://www.redwingshoes.com/search?q=Iron+Ranger+8111"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "denim-on-denim",
+    "title": "Denim on Denim",
+    "gender": "men",
+    "categories": [
+      "casual",
+      "streetwear"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Mid-blue denim trucker jacket with button flap chest pockets, worn open over a white crewneck tee; black straight-leg jeans; black canvas high-top sneakers with white rubber soles; black wayfarer sunglasses.",
+    "scenes": [
+      "leaning against a graffiti-free brick wall in a quiet alley",
+      "walking over a pedestrian bridge on a breezy afternoon",
+      "sitting on the steps of a public library"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Trucker Jacket",
+        "brand": "Levi's",
+        "price": 98,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+Trucker+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Supima Cotton Crew Neck T-Shirt",
+        "brand": "Uniqlo",
+        "price": 24.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Supima+Cotton+Crew+Neck+T-Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "90s Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=90s+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Chuck 70 Vintage Canvas",
+        "brand": "Converse",
+        "price": 90,
+        "url": "https://www.google.com/search?tbm=shop&q=Converse+Chuck+70+Vintage+Canvas"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "sweatshirt-chinos",
+    "title": "Sweatshirt & Chinos",
+    "gender": "men",
+    "categories": [
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Oxford-grey heavyweight crewneck sweatshirt with ribbed cuffs, white tee hem peeking out; khaki straight-leg chinos with a slight roll at the ankle; navy suede retro sneakers with white midsoles; black rectangular optical glasses.",
+    "scenes": [
+      "browsing a used bookstore on a rainy afternoon",
+      "walking across a campus lawn with a tote bag",
+      "sitting on a bench at a train station"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Reverse Weave Crewneck Sweatshirt, C Logo",
+        "brand": "Champion",
+        "price": 60,
+        "url": "https://www.champion.com/search?q=Reverse+Weave+Crewneck+Sweatshirt%2C+C+Logo"
+      },
+      {
+        "kind": "bottom",
+        "name": "Slim-Fit Chino Pants",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Slim-Fit+Chino+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "574 Core",
+        "brand": "New Balance",
+        "price": 90,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+574+Core"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Percey",
+        "brand": "Warby Parker",
+        "price": 95,
+        "url": "https://www.google.com/search?tbm=shop&q=Warby+Parker+Percey"
+      }
+    ]
+  },
+  {
+    "id": "boucle-overshirt",
+    "title": "Bouclé Overshirt",
+    "gender": "men",
+    "categories": [
+      "casual",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Cream bouclé wool-blend shirt jacket with chest pockets, worn open over a black heavyweight crewneck tee; dark brown corduroy barrel-leg trousers with a curved leg; brown suede cork-footbed clogs worn with chunky grey wool socks.",
+    "scenes": [
+      "browsing a flea market on a cold sunny morning",
+      "standing in a ceramics studio",
+      "walking along a misty lakeside path"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Bouclé Shirt Jacket",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Boucl%C3%A9+Shirt+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "100% Cotton Corduroy Barrel Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Corduroy+Barrel+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Boston Suede Leather",
+        "brand": "Birkenstock",
+        "price": 165,
+        "url": "https://www.birkenstock.com/us/search?q=Boston+Suede+Leather"
+      }
+    ]
+  },
+  {
+    "id": "golden-hour-henley",
+    "title": "Golden Hour Henley",
+    "gender": "men",
+    "categories": [
+      "casual",
+      "date-night"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Cream waffle-knit long-sleeve henley with the buttons open and sleeves pushed to the forearm; slightly faded dark-wash straight jeans; brown suede moccasin-style lace-up shoes with crepe soles; black acetate wayfarer sunglasses.",
+    "scenes": [
+      "standing on a beach boardwalk at golden hour",
+      "sitting on the hood of a car at a scenic overlook",
+      "walking through a vineyard at sunset"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Classic Waffle Henley",
+        "brand": "Abercrombie & Fitch",
+        "price": 55,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Classic+Waffle+Henley"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Wallabee",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Wallabee"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "detroit-workwear",
+    "title": "Detroit Workwear",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Hamilton-brown cotton canvas work jacket with a dark brown corduroy collar and blanket lining, worn open over a white heavyweight tee; black rinsed cotton single-knee work pants; brown leather moc-toe boots; navy ribbed knit beanie.",
+    "scenes": [
+      "standing outside a brick warehouse with roll-up doors",
+      "waiting at a city bus stop on a cold morning",
+      "sitting on a loading dock with a coffee"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Detroit Jacket (Winter)",
+        "brand": "Carhartt WIP",
+        "price": 265,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Detroit+Jacket+%28Winter%29"
+      },
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "Single Knee Pant",
+        "brand": "Carhartt WIP",
+        "price": 158,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Single+Knee+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Classic Moc #875",
+        "brand": "Red Wing",
+        "price": 330,
+        "url": "https://www.redwingshoes.com/search?q=Classic+Moc+875"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "skate-park",
+    "title": "Skate Park",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "casual"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Oversized black heavyweight cotton crewneck tee with dropped shoulders; loose-fit khaki twill work pants with a straight leg and a sharp front crease; black-and-white canvas low-top skate shoes with a side stripe; black washed canvas six-panel cap.",
+    "scenes": [
+      "sitting on a concrete ledge at a skatepark",
+      "walking past a mural-free concrete wall downtown",
+      "standing on a rooftop parking deck at sunset"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 35,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "874 Work Pants",
+        "brand": "Dickies",
+        "price": 42,
+        "url": "https://www.dickies.com/en-us/search?q=874+Work+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Old Skool",
+        "brand": "Vans",
+        "price": 70,
+        "url": "https://www.google.com/search?tbm=shop&q=Vans+Old+Skool"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "tech-fleece",
+    "title": "Tech Fleece",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "athleisure"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Charcoal grey zip-up technical fleece hooded jacket with bonded seams and a slim fit, zipped to the chest; matching tapered charcoal fleece joggers with zip pockets and ribbed cuffs; clean all-white leather low-top basketball sneakers; white crew socks.",
+    "scenes": [
+      "walking out of a subway station in the city",
+      "standing at an outdoor basketball court",
+      "grabbing a smoothie at a corner shop"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Nike Tech Men's Full-Zip Fleece Windrunner Hoodie",
+        "brand": "Nike",
+        "price": 145,
+        "url": "https://www.nike.com/w?q=Nike+Tech+Men%27s+Full-Zip+Fleece+Windrunner+Hoodie"
+      },
+      {
+        "kind": "bottom",
+        "name": "Nike Tech Men's Fleece Joggers",
+        "brand": "Nike",
+        "price": 120,
+        "url": "https://www.nike.com/w?q=Nike+Tech+Men%27s+Fleece+Joggers"
+      },
+      {
+        "kind": "shoes",
+        "name": "Nike Air Force 1 '07",
+        "brand": "Nike",
+        "price": 115,
+        "url": "https://www.nike.com/w?q=Nike+Air+Force+1+%2707"
+      }
+    ]
+  },
+  {
+    "id": "baggy-boxy",
+    "title": "Baggy & Boxy",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Boxy washed-black heavyweight cotton tee with dropped shoulders; baggy dark-wash wide-leg jeans pooling slightly at the ankle; black leather low-top terrace sneakers with white stripes and gum soles; cream washed cotton bucket hat.",
+    "scenes": [
+      "walking through a busy downtown market",
+      "standing outside a record store with posters in the window",
+      "sitting on stairs in a city plaza"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Premium Heavyweight 2.0 Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 40,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Premium+Heavyweight+2.0+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "Baggy Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Baggy+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Samba OG Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Samba+OG+Shoes"
+      },
+      {
+        "kind": "hat",
+        "name": "Washed Bucket Hat",
+        "brand": "Kangol",
+        "price": 50,
+        "url": "https://kangol.com/search?q=Washed+Bucket+Hat"
+      }
+    ]
+  },
+  {
+    "id": "puffer-season",
+    "title": "Puffer Season",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "outdoor"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Glossy black boxy down puffer jacket with a stand collar and wide baffles, zipped up; black baggy cotton cargo pants with side pockets; grey-and-cream chunky retro running sneakers with layered suede panels; black ribbed knit beanie.",
+    "scenes": [
+      "walking through a snowy city plaza",
+      "standing at a crosswalk at dusk with headlights behind",
+      "waiting outside a coffee shop on a cold morning"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "1996 Retro Nuptse Jacket",
+        "brand": "The North Face",
+        "price": 320,
+        "url": "https://www.google.com/search?tbm=shop&q=The+North+Face+1996+Retro+Nuptse+Jacket"
+      },
+      {
+        "kind": "bottom",
+        "name": "Baggy Cargo Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 100,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Baggy+Cargo+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "9060",
+        "brand": "New Balance",
+        "price": 150,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+9060"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "track-top",
+    "title": "Track Top",
+    "gender": "men",
+    "categories": [
+      "streetwear",
+      "athleisure"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Navy tricot zip track jacket with three white stripes down the sleeves, zipped halfway over a white tee; light-wash relaxed straight jeans; navy suede low-top sneakers with white stripes and gum soles.",
+    "scenes": [
+      "standing outside a neighborhood football pitch",
+      "walking through a train station concourse",
+      "sitting on a bench in a skate-friendly plaza"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Adicolor Classics Firebird Track Top",
+        "brand": "Adidas",
+        "price": 85,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Adicolor+Classics+Firebird+Track+Top"
+      },
+      {
+        "kind": "top",
+        "name": "Classic Essential Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 19,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Classic+Essential+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Gazelle Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Gazelle+Shoes"
+      }
+    ]
+  },
+  {
+    "id": "trailhead",
+    "title": "Trailhead",
+    "gender": "men",
+    "categories": [
+      "outdoor",
+      "athleisure"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "summer"
+    ],
+    "outfit_prompt": "Dark green lightweight synthetic-insulated hooded jacket, zipped up; charcoal grey stretch hiking pants with a tapered leg; grey-and-black trail running shoes with chunky lugged soles; brown washed canvas baseball cap; black sport sunglasses.",
+    "scenes": [
+      "standing at a trailhead sign at the edge of a pine forest",
+      "walking along a rocky ridge trail on a clear morning",
+      "resting on a boulder beside a mountain lake"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Atom Hoody Men's",
+        "brand": "Arc'teryx",
+        "price": 300,
+        "url": "https://arcteryx.com/us/en/search?q=Atom+Hoody+Men%27s"
+      },
+      {
+        "kind": "bottom",
+        "name": "Gamma Pant Men's",
+        "brand": "Arc'teryx",
+        "price": 200,
+        "url": "https://arcteryx.com/us/en/search?q=Gamma+Pant+Men%27s"
+      },
+      {
+        "kind": "shoes",
+        "name": "XT-6",
+        "brand": "Salomon",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=Salomon+XT-6"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "retro-fleece",
+    "title": "Retro Fleece",
+    "gender": "men",
+    "categories": [
+      "outdoor",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Cream deep-pile fleece zip jacket with a contrasting brown chest pocket and trim; grey-and-navy flannel shirt underneath; tan cotton canvas work pants; brown leather waterproof hiking boots with red laces.",
+    "scenes": [
+      "standing on a wooden dock at a misty lake",
+      "walking through a forest trail covered in fallen leaves",
+      "sitting by a campfire at dusk"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Men's Classic Retro-X Fleece Jacket",
+        "brand": "Patagonia",
+        "price": 229,
+        "url": "https://www.google.com/search?tbm=shop&q=Patagonia+Men%27s+Classic+Retro-X+Fleece+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Flannel Checked Shirt",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Flannel+Checked+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "OG Master Pant",
+        "brand": "Carhartt WIP",
+        "price": 138,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=OG+Master+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Mountain 600 Leather Hiking Boot",
+        "brand": "Danner",
+        "price": 220,
+        "url": "https://www.google.com/search?tbm=shop&q=Danner+Mountain+600+Leather+Hiking+Boot"
+      }
+    ]
+  },
+  {
+    "id": "waxed-cotton",
+    "title": "Waxed Cotton",
+    "gender": "men",
+    "categories": [
+      "outdoor",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Olive waxed cotton field jacket with a brown corduroy collar and flap pockets, worn open over a navy merino crewneck sweater; mid-wash straight-leg jeans; amber-brown leather cap-toe lace-up boots with a slim stacked sole.",
+    "scenes": [
+      "walking a dog along a muddy country lane",
+      "standing by a stone wall in rolling green countryside",
+      "leaving a village pub on a drizzly afternoon"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Bedale Waxed Jacket",
+        "brand": "Barbour",
+        "price": 425,
+        "url": "https://www.barbour.com/us/search?q=Bedale+Waxed+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "100% Merino Wool Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Merino+Wool+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "501 Original Fit Men's Jeans",
+        "brand": "Levi's",
+        "price": 79.5,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+501+Original+Fit+Men%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Iron Ranger #8111",
+        "brand": "Red Wing",
+        "price": 349.99,
+        "url": "https://www.redwingshoes.com/search?q=Iron+Ranger+8111"
+      }
+    ]
+  },
+  {
+    "id": "rain-check",
+    "title": "Rain Check",
+    "gender": "men",
+    "categories": [
+      "outdoor",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Black waterproof three-layer hardshell jacket with a structured hood and taped seams, zipped up; grey merino crewneck sweater underneath; dark navy slim stretch chinos; brown leather elastic-sided pull-on Chelsea boots with chunky rubber soles.",
+    "scenes": [
+      "walking along a rainy harbor promenade",
+      "standing under a bus shelter on a wet city street",
+      "hiking up a misty coastal path"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Beta Jacket Men's",
+        "brand": "Arc'teryx",
+        "price": 400,
+        "url": "https://arcteryx.com/us/en/search?q=Beta+Jacket+Men%27s"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Crew Neck Sweater",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Crew+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Performance Chino",
+        "brand": "Everlane",
+        "price": 68,
+        "url": "https://www.everlane.com/search?q=The+Performance+Chino"
+      },
+      {
+        "kind": "shoes",
+        "name": "Men's Classics #585",
+        "brand": "Blundstone",
+        "price": 219.95,
+        "url": "https://www.blundstone.com/search?q=Men%27s+Classics+585"
+      }
+    ]
+  },
+  {
+    "id": "cabin-weekend",
+    "title": "Cabin Weekend",
+    "gender": "men",
+    "categories": [
+      "outdoor",
+      "casual",
+      "vacation"
+    ],
+    "seasons": [
+      "winter",
+      "fall"
+    ],
+    "outfit_prompt": "Heather grey sweater-knit fleece zip jacket over a red buffalo-check flannel shirt with the collar out; dark indigo straight-leg jeans; brown leather and tan rubber lace-up duck boots; tobacco-brown ribbed knit beanie.",
+    "scenes": [
+      "carrying firewood toward a snowy cabin",
+      "standing on a frozen lake shore at sunrise",
+      "sitting on a cabin porch with a thermos"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Men's Better Sweater Fleece Jacket",
+        "brand": "Patagonia",
+        "price": 159,
+        "url": "https://www.google.com/search?tbm=shop&q=Patagonia+Men%27s+Better+Sweater+Fleece+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Flannel Checked Shirt",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Flannel+Checked+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Bean Boots, 8\"",
+        "brand": "L.L.Bean",
+        "price": 159,
+        "url": "https://www.google.com/search?tbm=shop&q=L.L.Bean+Bean+Boots%2C+8"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "run-club",
+    "title": "Run Club",
+    "gender": "men",
+    "categories": [
+      "athleisure",
+      "outdoor"
+    ],
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "outfit_prompt": "Lightweight light-grey short-sleeve technical running tee with a slim fit; black 7-inch running shorts with a lined inner; white-and-volt cushioned road running shoes; black lightweight unstructured running cap; mirrored wraparound sport sunglasses.",
+    "scenes": [
+      "jogging along a riverside path at sunrise",
+      "stretching on a park bench after a run",
+      "standing at an outdoor track in morning light"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Nike Miler Men's Dri-FIT UV Short-Sleeve Running Top",
+        "brand": "Nike",
+        "price": 40,
+        "url": "https://www.nike.com/w?q=Nike+Miler+Men%27s+Dri-FIT+UV+Short-Sleeve+Running+Top"
+      },
+      {
+        "kind": "bottom",
+        "name": "Nike Challenger Men's Dri-FIT 7\" Running Shorts",
+        "brand": "Nike",
+        "price": 45,
+        "url": "https://www.nike.com/w?q=Nike+Challenger+Men%27s+Dri-FIT+7+Running+Shorts"
+      },
+      {
+        "kind": "shoes",
+        "name": "Nike Pegasus 41",
+        "brand": "Nike",
+        "price": 140,
+        "url": "https://www.nike.com/w?q=Nike+Pegasus+41"
+      },
+      {
+        "kind": "hat",
+        "name": "Nike Dri-FIT Club Unstructured Cap",
+        "brand": "Nike",
+        "price": 28,
+        "url": "https://www.nike.com/w?q=Nike+Dri-FIT+Club+Unstructured+Cap"
+      }
+    ]
+  },
+  {
+    "id": "gym-to-coffee",
+    "title": "Gym to Coffee",
+    "gender": "men",
+    "categories": [
+      "athleisure",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Heather charcoal soft performance crewneck tee with a slim athletic fit; slim navy performance joggers with tapered cuffs and a drawstring waist; light grey knit running sneakers with thick white foam soles; white ankle socks.",
+    "scenes": [
+      "walking out of a gym with a water bottle",
+      "ordering at a coffee counter on a weekday morning",
+      "stretching on a studio floor by a big window"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Strato Tech Tee",
+        "brand": "Vuori",
+        "price": 54,
+        "url": "https://vuoriclothing.com/search?q=Strato+Tech+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "Ponto Performance Jogger",
+        "brand": "Vuori",
+        "price": 94,
+        "url": "https://vuoriclothing.com/search?q=Ponto+Performance+Jogger"
+      },
+      {
+        "kind": "shoes",
+        "name": "Fresh Foam X 1080v14",
+        "brand": "New Balance",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+Fresh+Foam+X+1080v14"
+      }
+    ]
+  },
+  {
+    "id": "weekend-sweats",
+    "title": "Weekend Sweats",
+    "gender": "men",
+    "categories": [
+      "athleisure",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Matching heather grey heavyweight crewneck sweatshirt and straight open-hem sweatpants with a relaxed fit; white crew socks visible at the ankle; grey suede-and-mesh retro running sneakers; dark blue washed canvas baseball cap worn forward.",
+    "scenes": [
+      "walking to a bakery on a quiet Sunday morning",
+      "sitting on a couch by a window with a coffee",
+      "carrying a farmers market tote down the street"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Heritage Heavyweight Crew Sweatshirt",
+        "brand": "Abercrombie & Fitch",
+        "price": 75,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Heritage+Heavyweight+Crew+Sweatshirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Essential Straight Open-Hem Sweatpant",
+        "brand": "Abercrombie & Fitch",
+        "price": 75,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Essential+Straight+Open-Hem+Sweatpant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Made in USA 990v6",
+        "brand": "New Balance",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+Made+in+USA+990v6"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "tennis-whites",
+    "title": "Tennis Whites",
+    "gender": "men",
+    "categories": [
+      "athleisure",
+      "vacation"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Crisp white cotton piqué short-sleeve polo with a ribbed collar and two-button placket; white 7-inch tailored stretch chino shorts; white leather low-top court sneakers with a green heel tab; white cotton baseball cap; white crew socks.",
+    "scenes": [
+      "standing on a clay tennis court in bright sun",
+      "sitting on a bench at a country club with a racket",
+      "walking along a palm-lined resort path"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "L.12.12 Classic Fit Polo",
+        "brand": "Lacoste",
+        "price": 110,
+        "url": "https://www.google.com/search?tbm=shop&q=Lacoste+L.12.12+Classic+Fit+Polo"
+      },
+      {
+        "kind": "bottom",
+        "name": "7\" Stretch Chino Short",
+        "brand": "J.Crew",
+        "price": 69.5,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=7+Stretch+Chino+Short"
+      },
+      {
+        "kind": "shoes",
+        "name": "Stan Smith Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Stan+Smith+Shoes"
+      },
+      {
+        "kind": "hat",
+        "name": "Nike Dri-FIT Club Unstructured Cap",
+        "brand": "Nike",
+        "price": 28,
+        "url": "https://www.nike.com/w?q=Nike+Dri-FIT+Club+Unstructured+Cap"
+      }
+    ]
+  },
+  {
+    "id": "sunday-linen",
+    "title": "Sunday Linen",
+    "gender": "men",
+    "categories": [
+      "vacation",
+      "casual"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Loose white linen long-sleeve button-down shirt, top buttons undone and sleeves rolled to the elbow; sand-beige relaxed linen drawstring trousers; tan suede two-strap cork-footbed sandals; gold round metal sunglasses with green lenses.",
+    "scenes": [
+      "leaning on a railing at a seaside boardwalk in late afternoon sun",
+      "walking down whitewashed village steps by the sea",
+      "sitting at a beach café table under a parasol"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Premium Linen Shirt",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Premium+Linen+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "100% European Linen Pants",
+        "brand": "Quince",
+        "price": 42,
+        "url": "https://www.quince.com/search?q=100%25+European+Linen+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Arizona Soft Footbed Suede Leather",
+        "brand": "Birkenstock",
+        "price": 154.95,
+        "url": "https://www.birkenstock.com/us/search?q=Arizona+Soft+Footbed+Suede+Leather"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "riviera-polo",
+    "title": "Riviera Polo",
+    "gender": "men",
+    "categories": [
+      "vacation",
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "outfit_prompt": "Navy linen-blend knit polo with an open buttonless collar and short sleeves; off-white high-rise pleated straight-leg trousers with a light break; brown leather boat shoes with white soles, worn without socks; black acetate wayfarer sunglasses.",
+    "scenes": [
+      "walking along a marina dock lined with sailboats",
+      "sitting at a harbor-side restaurant at sunset",
+      "standing on a yacht club terrace"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Linen-Blend Polo",
+        "brand": "Abercrombie & Fitch",
+        "price": 60,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Linen-Blend+Polo"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Pleated Hybrid-Waist Trouser",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Pleated+Hybrid-Waist+Trouser"
+      },
+      {
+        "kind": "shoes",
+        "name": "Authentic Original 2-Eye Boat Shoe",
+        "brand": "Sperry",
+        "price": 110,
+        "url": "https://www.google.com/search?tbm=shop&q=Sperry+Authentic+Original+2-Eye+Boat+Shoe"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "resort-camp",
+    "title": "Resort Camp Collar",
+    "gender": "men",
+    "categories": [
+      "vacation",
+      "casual"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "outfit_prompt": "Short-sleeve camp-collar resort shirt in a cream and terracotta botanical print, worn unbuttoned at the top; tan linen-blend pull-on shorts at mid-thigh; brown leather boat shoes; natural straw palm fedora with a dark band.",
+    "scenes": [
+      "walking through a palm-lined resort garden",
+      "standing at a market stall in a tropical town",
+      "sitting on a low wall above a turquoise bay"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "A&F Resort Shirt",
+        "brand": "Abercrombie & Fitch",
+        "price": 65,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=A%26F+Resort+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Linen-Blend Pull-On Short",
+        "brand": "Abercrombie & Fitch",
+        "price": 65,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Linen-Blend+Pull-On+Short"
+      },
+      {
+        "kind": "shoes",
+        "name": "Authentic Original 2-Eye Boat Shoe",
+        "brand": "Sperry",
+        "price": 110,
+        "url": "https://www.google.com/search?tbm=shop&q=Sperry+Authentic+Original+2-Eye+Boat+Shoe"
+      },
+      {
+        "kind": "hat",
+        "name": "Rushmore Palm Fedora",
+        "brand": "Stetson",
+        "price": 95,
+        "url": "https://stetson.com/search?q=Rushmore+Palm+Fedora"
+      }
+    ]
+  },
+  {
+    "id": "safari-day",
+    "title": "Safari Day",
+    "gender": "men",
+    "categories": [
+      "vacation",
+      "outdoor"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "summer"
+    ],
+    "outfit_prompt": "Dark coffee-brown cotton military field jacket with four flap pockets, worn open over a white crewneck tee; stone cotton chinos with rolled hems; sand suede desert boots; gold-rim aviator sunglasses.",
+    "scenes": [
+      "standing beside an open-top jeep on a dirt track",
+      "walking through tall golden grass at dusk",
+      "leaning on the railing of a wooden lodge deck"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Military Jacket",
+        "brand": "Abercrombie & Fitch",
+        "price": 160,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Military+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Supima Cotton Crew Neck T-Shirt",
+        "brand": "Uniqlo",
+        "price": 24.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Supima+Cotton+Crew+Neck+T-Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Slim-Fit Chino Pants",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Slim-Fit+Chino+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Desert Boot",
+        "brand": "Clarks",
+        "price": 170,
+        "url": "https://www.clarks.com/en-us/search?q=Desert+Boot"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Aviator Classic RB3025",
+        "brand": "Ray-Ban",
+        "price": 183,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Aviator+Classic+RB3025"
+      }
+    ]
+  },
+  {
+    "id": "ski-lodge",
+    "title": "Ski Lodge",
+    "gender": "men",
+    "categories": [
+      "vacation",
+      "outdoor"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Black lightweight down sweater jacket, zipped open over a cream chunky cable-knit crewneck sweater; dark brown corduroy trousers; dark brown waterproof leather-and-rubber winter boots with faux-fur cuffs; burgundy ribbed knit beanie.",
+    "scenes": [
+      "standing on a snowy lodge deck with mountains behind",
+      "walking down a snow-covered village street at dusk",
+      "sitting by a window in a wooden chalet with hot cocoa"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Men's Down Sweater",
+        "brand": "Patagonia",
+        "price": 279,
+        "url": "https://www.google.com/search?tbm=shop&q=Patagonia+Men%27s+Down+Sweater"
+      },
+      {
+        "kind": "top",
+        "name": "100% Cotton Cable Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Cable+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "100% Cotton Corduroy Barrel Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Corduroy+Barrel+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Caribou Boot",
+        "brand": "Sorel",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=Sorel+Caribou+Boot"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "leather-night",
+    "title": "Leather Night",
+    "gender": "men",
+    "categories": [
+      "date-night",
+      "streetwear"
+    ],
+    "seasons": [
+      "fall",
+      "spring",
+      "winter"
+    ],
+    "outfit_prompt": "Black smooth faux-leather zip jacket with a short stand collar and zip pockets, worn open over a fitted black crewneck tee; black slim straight-leg jeans; black smooth leather Chelsea boots with elastic sides and a pull tab.",
+    "scenes": [
+      "walking past neon-lit storefronts on a night street",
+      "standing outside a live music venue",
+      "leaning against a car under a streetlamp"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Faux Leather Zip Jacket",
+        "brand": "Abercrombie & Fitch",
+        "price": 155,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Faux+Leather+Zip+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Classic Essential Tee",
+        "brand": "Abercrombie & Fitch",
+        "price": 19,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Classic+Essential+Tee"
+      },
+      {
+        "kind": "bottom",
+        "name": "90s Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=90s+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "2976 Smooth Leather Chelsea Boots",
+        "brand": "Dr. Martens",
+        "price": 170,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+2976+Smooth+Leather+Chelsea+Boots"
+      }
+    ]
+  },
+  {
+    "id": "cream-roll-neck",
+    "title": "Cream Roll Neck",
+    "gender": "men",
+    "categories": [
+      "date-night",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Cream ribbed cotton-wool roll-neck sweater with a relaxed fit, sleeves slightly pushed up; black high-rise pleated wide-leg trousers with a full break; dark brown leather penny loafers; slim gold-rim round optical glasses.",
+    "scenes": [
+      "sitting at a candlelit wine bar",
+      "walking along a riverside path at blue hour",
+      "standing in a gallery during an evening opening"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Roll Neck Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 95,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Roll+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Menswear Baggy Trouser",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Menswear+Baggy+Trouser"
+      },
+      {
+        "kind": "shoes",
+        "name": "Larson Weejuns Penny Loafer",
+        "brand": "G.H. Bass",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=G.H.+Bass+Larson+Weejuns+Penny+Loafer"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "cuban-night",
+    "title": "Cuban Night",
+    "gender": "men",
+    "categories": [
+      "date-night",
+      "vacation"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "outfit_prompt": "Black fluid satin short-sleeve camp-collar shirt with a relaxed drape, top two buttons open; cream high-rise pleated straight-leg trousers; dark brown leather horsebit loafers worn without socks; thin gold chain necklace at the collarbone.",
+    "scenes": [
+      "sitting at a rooftop bar with string lights",
+      "walking along a warm seaside promenade at night",
+      "standing in a courtyard restaurant with lanterns"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Relaxed Fit Satin Shirt",
+        "brand": "Zara",
+        "price": 45.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Relaxed+Fit+Satin+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Pleated Trousers",
+        "brand": "Zara",
+        "price": 59.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Pleated+Trousers"
+      },
+      {
+        "kind": "shoes",
+        "name": "Horsebit Loafer",
+        "brand": "Massimo Dutti",
+        "price": 169,
+        "url": "https://www.massimodutti.com/us/search?term=Horsebit+Loafer"
+      },
+      {
+        "kind": "accessory",
+        "name": "Bold Chain Necklace",
+        "brand": "Mejuri",
+        "price": 195,
+        "url": "https://mejuri.com/search?q=Bold+Chain+Necklace"
+      }
+    ]
+  },
+  {
+    "id": "corduroy-jacket",
+    "title": "Corduroy Jacket",
+    "gender": "men",
+    "categories": [
+      "date-night",
+      "smart-casual",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Brown cotton corduroy trucker-style jacket with button-flap chest pockets, worn open over a cream crewneck merino sweater; dark indigo relaxed straight-leg jeans with a clean hem; chocolate-brown suede Chelsea boots with elastic side panels.",
+    "scenes": [
+      "walking through a lamp-lit street on an autumn evening",
+      "browsing a bookstore with warm lighting",
+      "sitting at a bistro table by the window"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "100% Cotton Corduroy Jacket",
+        "brand": "Abercrombie & Fitch",
+        "price": 160,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+Corduroy+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "100% Merino Wool Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Merino+Wool+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Relaxed Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Relaxed+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Duke Chelsea Boot",
+        "brand": "Thursday Boot Company",
+        "price": 199,
+        "url": "https://thursdayboots.com/search?q=Duke"
+      }
+    ]
+  },
+  {
+    "id": "peacoat",
+    "title": "Peacoat",
+    "gender": "men",
+    "categories": [
+      "casual",
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Navy wool-blend double-breasted peacoat with wide lapels and dark buttons, fully buttoned; grey merino crewneck sweater; dark rinse straight-leg jeans with a small cuff; amber leather cap-toe lace-up boots; charcoal ribbed knit beanie.",
+    "scenes": [
+      "walking along a snowy waterfront at dusk",
+      "standing at a holiday market stall with warm lights",
+      "crossing a brick plaza on a cold, clear afternoon"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Wool-Blend Double-Breasted Peacoat",
+        "brand": "Abercrombie & Fitch",
+        "price": 190,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Wool-Blend+Double-Breasted+Peacoat"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Crew Neck Sweater",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Crew+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "90s Straight Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=90s+Straight+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Iron Ranger #8111",
+        "brand": "Red Wing",
+        "price": 349.99,
+        "url": "https://www.redwingshoes.com/search?q=Iron+Ranger+8111"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "fifth-avenue-black",
+    "title": "Fifth Avenue Black",
+    "inspo": "Holly Golightly, Breakfast at Tiffany's",
+    "gender": "women",
+    "categories": [
+      "iconic",
+      "formal",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Sleeveless black fine-knit column maxi dress with a high neckline and a draped, ankle-grazing silhouette; multi-strand faux pearl necklace worn high on the neck; oversized black acetate sunglasses; pointed-toe black leather pumps with a mid heel.",
+    "scenes": [
+      "standing in front of a jewelry store window on an early morning city street",
+      "walking along a quiet avenue holding a coffee cup and a pastry bag",
+      "standing on the steps of a brownstone at dawn"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "Fine Wool-Blend Draped Maxi Dress",
+        "brand": "Abercrombie & Fitch",
+        "price": 130,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Fine+Wool-Blend+Draped+Maxi+Dress"
+      },
+      {
+        "kind": "accessory",
+        "name": "Multistrand pearl necklace",
+        "brand": "J.Crew",
+        "price": 78,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Multistrand+pearl+necklace"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      },
+      {
+        "kind": "shoes",
+        "name": "Hazel Pointed Toe Pump",
+        "brand": "Sam Edelman",
+        "price": 140,
+        "url": "https://www.google.com/search?tbm=shop&q=Sam+Edelman+Hazel+Pointed+Toe+Pump"
+      }
+    ]
+  },
+  {
+    "id": "la-di-da",
+    "title": "La-Di-Da",
+    "inspo": "Annie Hall (1977)",
+    "gender": "women",
+    "categories": [
+      "iconic",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Oversized white cotton oxford button-down shirt with sleeves pushed up, tucked into high-waisted khaki wide-leg pleated chinos; black tailored waistcoat worn open; wide black necktie loosely knotted; black wool felt fedora with a wide brim; brown leather lace-up oxford shoes.",
+    "scenes": [
+      "walking down a leafy city street in autumn",
+      "standing outside a small cinema with a marquee",
+      "leaning against a vintage car on a quiet block"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Big Oxford Shirt",
+        "brand": "Gap",
+        "price": 69.95,
+        "url": "https://www.gap.com/browse/search.do?searchText=Big+Oxford+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Cuffed chino pant",
+        "brand": "J.Crew",
+        "price": 128,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Cuffed+chino+pant"
+      },
+      {
+        "kind": "outerwear",
+        "name": "Tailored Waistcoat",
+        "brand": "Zara",
+        "price": 49.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Tailored+Waistcoat"
+      },
+      {
+        "kind": "hat",
+        "name": "Whippet Wool Fedora",
+        "brand": "Stetson",
+        "price": 130,
+        "url": "https://stetson.com/search?q=Whippet+Wool+Fedora"
+      },
+      {
+        "kind": "shoes",
+        "name": "1461 Smooth Leather Oxford Shoes",
+        "brand": "Dr. Martens",
+        "price": 150,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+1461+Smooth+Leather+Oxford+Shoes"
+      }
+    ]
+  },
+  {
+    "id": "the-minimalist",
+    "title": "The Minimalist",
+    "inspo": "Carolyn Bessette-Kennedy, 1990s New York",
+    "gender": "women",
+    "categories": [
+      "iconic",
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Crisp off-white washable silk button-down shirt with sleeves rolled, tucked into a black silk bias-cut midi slip skirt; slim black leather belt; pointed black leather slingback low heels; tortoiseshell headband; black leather structured tote.",
+    "scenes": [
+      "walking across a downtown street on a bright spring morning",
+      "standing outside a loft building in a quiet neighborhood",
+      "stepping out of a cab onto a city sidewalk"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Must-Have Shirt in Washable Silk",
+        "brand": "Everlane",
+        "price": 138,
+        "url": "https://www.everlane.com/search?q=The+Must-Have+Shirt+in+Washable+Silk"
+      },
+      {
+        "kind": "bottom",
+        "name": "100% Washable Silk Skirt",
+        "brand": "Quince",
+        "price": 69.9,
+        "url": "https://www.quince.com/search?q=100%25+Washable+Silk+Skirt"
+      },
+      {
+        "kind": "shoes",
+        "name": "Bianka Slingback Pump",
+        "brand": "Sam Edelman",
+        "price": 130,
+        "url": "https://www.google.com/search?tbm=shop&q=Sam+Edelman+Bianka+Slingback+Pump"
+      },
+      {
+        "kind": "bag",
+        "name": "The Zip-Top Transport Tote",
+        "brand": "Madewell",
+        "price": 188,
+        "url": "https://www.google.com/search?tbm=shop&q=Madewell+The+Zip-Top+Transport+Tote"
+      }
+    ]
+  },
+  {
+    "id": "off-duty-royal",
+    "title": "Off-Duty Royal",
+    "inspo": "Princess Diana, 1990s off-duty",
+    "gender": "women",
+    "categories": [
+      "iconic",
+      "athleisure",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Oversized navy heavyweight crewneck sweatshirt with ribbed cuffs and hem; black high-waisted fitted bike shorts ending mid-thigh; white crew socks pulled up high; chunky white leather low-top sneakers; gold-rim aviator sunglasses with dark lenses.",
+    "scenes": [
+      "walking out of a gym parking lot on a sunny morning",
+      "crossing a quiet London-style street with a water bottle",
+      "standing on a park path lined with plane trees"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Heritage Heavyweight Crew Sweatshirt",
+        "brand": "Abercrombie & Fitch",
+        "price": 75,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Heritage+Heavyweight+Crew+Sweatshirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "Align High-Rise Short 6\"",
+        "brand": "Lululemon",
+        "price": 64,
+        "url": "https://www.google.com/search?tbm=shop&q=Lululemon+Align+High-Rise+Short+6"
+      },
+      {
+        "kind": "shoes",
+        "name": "Nike Air Force 1 '07",
+        "brand": "Nike",
+        "price": 115,
+        "url": "https://www.nike.com/w?q=Nike+Air+Force+1+%2707"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Aviator Classic RB3025",
+        "brand": "Ray-Ban",
+        "price": 183,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Aviator+Classic+RB3025"
+      }
+    ]
+  },
+  {
+    "id": "basket-bag-summer",
+    "title": "Basket Bag Summer",
+    "inspo": "Jane Birkin, 1970s Paris",
+    "gender": "women",
+    "categories": [
+      "iconic",
+      "casual",
+      "vacation"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "Thin white cotton crewneck tee tucked into high-waisted light-blue flared jeans with a full-length hem; flat tan leather ballet flats; round woven wicker basket bag with thin leather straps carried in hand; thin gold bangle.",
+    "scenes": [
+      "walking through a sunny Paris-style street market",
+      "sitting on the edge of a stone fountain in summer",
+      "strolling along a riverside quay in the afternoon"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Box-Cut Tee in Essential Cotton",
+        "brand": "Everlane",
+        "price": 30,
+        "url": "https://www.everlane.com/search?q=The+Box-Cut+Tee+in+Essential+Cotton"
+      },
+      {
+        "kind": "bottom",
+        "name": "726 High Rise Flare Women's Jeans",
+        "brand": "Levi's",
+        "price": 98,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+726+High+Rise+Flare+Women%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Day Ballet Flat",
+        "brand": "Everlane",
+        "price": 118,
+        "url": "https://www.everlane.com/search?q=The+Day+Ballet+Flat"
+      },
+      {
+        "kind": "bag",
+        "name": "Wicker Basket Bag",
+        "brand": "Mango",
+        "price": 59.99,
+        "url": "https://www.google.com/search?tbm=shop&q=Mango+Wicker+Basket+Bag"
+      }
+    ]
+  },
+  {
+    "id": "satin-gala",
+    "title": "Satin Gala",
+    "gender": "women",
+    "categories": [
+      "formal",
+      "date-night"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Deep emerald-green satin bias-cut slip maxi dress with thin straps, a soft draped neckline and a floor-length hem; strappy gold metallic high-heeled sandals; chunky gold hoop earrings; hair swept to one side.",
+    "scenes": [
+      "standing on a terrace at an evening wedding with string lights",
+      "walking up the steps of a museum gala",
+      "posing by a window in a candlelit ballroom"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "Bra-Free Scarf Slip Maxi Dress",
+        "brand": "Abercrombie & Fitch",
+        "price": 130,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Bra-Free+Scarf+Slip+Maxi+Dress"
+      },
+      {
+        "kind": "shoes",
+        "name": "Irenee Sandal",
+        "brand": "Steve Madden",
+        "price": 100,
+        "url": "https://www.stevemadden.com/search?q=Irenee+Sandal"
+      },
+      {
+        "kind": "accessory",
+        "name": "Charlotte Bold Hoops",
+        "brand": "Mejuri",
+        "price": 98,
+        "url": "https://mejuri.com/search?q=Charlotte+Bold+Hoops"
+      }
+    ]
+  },
+  {
+    "id": "le-smoking",
+    "title": "Le Smoking",
+    "gender": "women",
+    "categories": [
+      "formal",
+      "office",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Sharp black single-breasted blazer with peak lapels, buttoned with nothing visible beneath but a black silk camisole; matching black high-waisted wide-leg trousers with a crease; pointed black leather pumps; thin gold chain necklace.",
+    "scenes": [
+      "standing in a hotel lobby with marble floors",
+      "walking out of a theater at night",
+      "sitting at a cocktail bar with dim amber lighting"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Margeaux blazer in four-season stretch",
+        "brand": "J.Crew",
+        "price": 258,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Margeaux+blazer+in+four-season+stretch"
+      },
+      {
+        "kind": "top",
+        "name": "100% Washable Silk Camisole",
+        "brand": "Quince",
+        "price": 39.9,
+        "url": "https://www.quince.com/search?q=100%25+Washable+Silk+Camisole"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Effortless Pant",
+        "brand": "Aritzia",
+        "price": 148,
+        "url": "https://www.google.com/search?tbm=shop&q=Aritzia+The+Effortless+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Hazel Pointed Toe Pump",
+        "brand": "Sam Edelman",
+        "price": 140,
+        "url": "https://www.google.com/search?tbm=shop&q=Sam+Edelman+Hazel+Pointed+Toe+Pump"
+      }
+    ]
+  },
+  {
+    "id": "garden-party",
+    "title": "Garden Party",
+    "gender": "women",
+    "categories": [
+      "formal",
+      "date-night",
+      "vacation"
+    ],
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "outfit_prompt": "Cream cotton midi dress with a small floral print, fitted bodice, square neckline and full skirt; rum-brown leather mary jane flats with a thin strap; natural straw panama fedora with a black band; small woven straw bag.",
+    "scenes": [
+      "standing in a rose garden at an afternoon wedding",
+      "walking along a gravel path at a country estate",
+      "sitting on a garden bench under a wisteria arch"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "100% Cotton A&F Bra-Free Dylan Midi Dress",
+        "brand": "Abercrombie & Fitch",
+        "price": 120,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+A%26F+Bra-Free+Dylan+Midi+Dress"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Day Mary Jane",
+        "brand": "Everlane",
+        "price": 128,
+        "url": "https://www.everlane.com/search?q=The+Day+Mary+Jane"
+      },
+      {
+        "kind": "hat",
+        "name": "Center Dent Panama Fedora",
+        "brand": "Stetson",
+        "price": 210,
+        "url": "https://stetson.com/search?q=Center+Dent+Panama+Fedora"
+      }
+    ]
+  },
+  {
+    "id": "effortless-monday",
+    "title": "Effortless Monday",
+    "gender": "women",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Navy washable silk button-down shirt neatly tucked into high-waisted camel wide-leg crepe trousers with a front crease; black leather bit loafers with a gold horsebit; slim tortoiseshell cat-eye optical glasses; black leather zip-top structured tote.",
+    "scenes": [
+      "walking through a sunlit office lobby",
+      "standing by a large window in a meeting room",
+      "crossing a plaza in a business district"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Must-Have Shirt in Washable Silk",
+        "brand": "Everlane",
+        "price": 138,
+        "url": "https://www.everlane.com/search?q=The+Must-Have+Shirt+in+Washable+Silk"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Effortless Pant",
+        "brand": "Aritzia",
+        "price": 148,
+        "url": "https://www.google.com/search?tbm=shop&q=Aritzia+The+Effortless+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Loraine Bit Loafer",
+        "brand": "Sam Edelman",
+        "price": 150,
+        "url": "https://www.google.com/search?tbm=shop&q=Sam+Edelman+Loraine+Bit+Loafer"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Durand",
+        "brand": "Warby Parker",
+        "price": 95,
+        "url": "https://www.google.com/search?tbm=shop&q=Warby+Parker+Durand"
+      },
+      {
+        "kind": "bag",
+        "name": "The Zip-Top Transport Tote",
+        "brand": "Madewell",
+        "price": 188,
+        "url": "https://www.google.com/search?tbm=shop&q=Madewell+The+Zip-Top+Transport+Tote"
+      }
+    ]
+  },
+  {
+    "id": "pinstripe-power",
+    "title": "Pinstripe Power",
+    "gender": "women",
+    "categories": [
+      "office",
+      "formal"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Navy pinstripe wool-blend relaxed single-breasted blazer worn open over a white boxy crewneck tee; black high-rise tailored wide-leg trousers with a crease; black leather almond-toe slip-on flats; small gold hoop earrings.",
+    "scenes": [
+      "walking up the steps of a city office building",
+      "standing at a standing desk by a window",
+      "heading out of a café with a takeaway cup"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Agnes blazer in lightspun wool blend",
+        "brand": "J.Crew",
+        "price": 328,
+        "url": "https://www.jcrew.com/r/search?N=0&Nloc=en&Ntrm=Agnes+blazer+in+lightspun+wool+blend"
+      },
+      {
+        "kind": "top",
+        "name": "The Box-Cut Tee in Essential Cotton",
+        "brand": "Everlane",
+        "price": 30,
+        "url": "https://www.everlane.com/search?q=The+Box-Cut+Tee+in+Essential+Cotton"
+      },
+      {
+        "kind": "bottom",
+        "name": "A&F Sloane Tailored Wide Leg Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=A%26F+Sloane+Tailored+Wide+Leg+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Day Glove",
+        "brand": "Everlane",
+        "price": 98,
+        "url": "https://www.everlane.com/search?q=The+Day+Glove"
+      }
+    ]
+  },
+  {
+    "id": "trench-commute",
+    "title": "Trench Commute",
+    "gender": "women",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Classic beige cotton double-breasted trench coat, belted at the waist with the collar up; fine-gauge black merino crewneck sweater; black slim ankle-length trousers; black leather tassel loafers with yellow welt stitching; black leather zip-top tote.",
+    "scenes": [
+      "walking along a rainy city sidewalk with a coffee",
+      "standing at a crosswalk on an overcast morning",
+      "waiting on a train platform"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "The Modern Trench Coat",
+        "brand": "Everlane",
+        "price": 258,
+        "url": "https://www.everlane.com/search?q=The+Modern+Trench+Coat"
+      },
+      {
+        "kind": "top",
+        "name": "Extra Fine Merino Crew Neck Sweater",
+        "brand": "Uniqlo",
+        "price": 39.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Extra+Fine+Merino+Crew+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Smart Ankle Pants",
+        "brand": "Uniqlo",
+        "price": 49.9,
+        "url": "https://www.uniqlo.com/us/en/search?q=Smart+Ankle+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Adrian Yellow Stitch Leather Tassel Loafers",
+        "brand": "Dr. Martens",
+        "price": 160,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+Adrian+Yellow+Stitch+Leather+Tassel+Loafers"
+      },
+      {
+        "kind": "bag",
+        "name": "The Zip-Top Transport Tote",
+        "brand": "Madewell",
+        "price": 188,
+        "url": "https://www.google.com/search?tbm=shop&q=Madewell+The+Zip-Top+Transport+Tote"
+      }
+    ]
+  },
+  {
+    "id": "mock-neck-midi",
+    "title": "Mock Neck Midi",
+    "gender": "women",
+    "categories": [
+      "office",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Light brown fitted merino wool-blend mock-neck sweater tucked into a black wool A-line midi skirt; sheer black tights; black stretch-leather sock ankle boots with a low block heel; small gold hoop earrings.",
+    "scenes": [
+      "walking through a museum atrium on a winter afternoon",
+      "standing by a bookshelf in a bright office",
+      "crossing a cobbled square on a chilly morning"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Merino Wool-Blend Easy Mock Neck Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Merino+Wool-Blend+Easy+Mock+Neck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "A-Line Wool Midi Skirt",
+        "brand": "COS",
+        "price": 135,
+        "url": "https://www.google.com/search?tbm=shop&q=COS+A-Line+Wool+Midi+Skirt"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Glove Boot",
+        "brand": "Everlane",
+        "price": 168,
+        "url": "https://www.everlane.com/search?q=The+Glove+Boot"
+      }
+    ]
+  },
+  {
+    "id": "cashmere-denim",
+    "title": "Cashmere & Denim",
+    "gender": "women",
+    "categories": [
+      "smart-casual",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Oatmeal cashmere crewneck sweater worn loose with the front hem slightly tucked in; high-waisted mid-wash straight-leg vintage-style jeans with a raw hem; white leather low-top sneakers with a minimal side detail; tortoiseshell round sunglasses.",
+    "scenes": [
+      "browsing a weekend flower market",
+      "walking along a canal on a bright cool morning",
+      "sitting at an outdoor café table with a latte"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Mongolian Cashmere Crewneck Sweater",
+        "brand": "Quince",
+        "price": 50,
+        "url": "https://www.quince.com/search?q=Mongolian+Cashmere+Crewneck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Perfect Vintage Jean",
+        "brand": "Madewell",
+        "price": 128,
+        "url": "https://www.google.com/search?tbm=shop&q=Madewell+The+Perfect+Vintage+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Campo Sneaker",
+        "brand": "Veja",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=Veja+Campo+Sneaker"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "silk-and-denim",
+    "title": "Silk & Denim",
+    "gender": "women",
+    "categories": [
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Ivory washable silk camisole with thin straps under an oversized light grey single-breasted blazer worn open; high-rise straight-leg ankle jeans in a vintage mid-blue; pointed black leather pumps; small gold hoop earrings.",
+    "scenes": [
+      "walking down a tree-lined street at golden hour",
+      "sitting at a wine bar patio",
+      "standing outside a boutique hotel entrance"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "100% Washable Silk Camisole",
+        "brand": "Quince",
+        "price": 39.9,
+        "url": "https://www.quince.com/search?q=100%25+Washable+Silk+Camisole"
+      },
+      {
+        "kind": "outerwear",
+        "name": "Oversize Blazer",
+        "brand": "Zara",
+        "price": 89.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Oversize+Blazer"
+      },
+      {
+        "kind": "bottom",
+        "name": "Ribcage Straight Ankle Women's Jeans",
+        "brand": "Levi's",
+        "price": 108,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+Ribcage+Straight+Ankle+Women%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Hazel Pointed Toe Pump",
+        "brand": "Sam Edelman",
+        "price": 140,
+        "url": "https://www.google.com/search?tbm=shop&q=Sam+Edelman+Hazel+Pointed+Toe+Pump"
+      }
+    ]
+  },
+  {
+    "id": "linen-shirt-dress",
+    "title": "Linen Shirt Dress",
+    "gender": "women",
+    "categories": [
+      "smart-casual",
+      "vacation",
+      "casual"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "White relaxed linen button-front shirt dress falling to mid-calf, belted at the waist with the sleeves rolled; tan suede two-strap cork-footbed sandals; natural straw panama hat with a black band.",
+    "scenes": [
+      "walking along a seaside promenade in midday sun",
+      "shopping at an open-air produce market",
+      "standing on a whitewashed terrace overlooking the sea"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "100% European Linen Shirt Dress",
+        "brand": "Quince",
+        "price": 69.9,
+        "url": "https://www.quince.com/search?q=100%25+European+Linen+Shirt+Dress"
+      },
+      {
+        "kind": "shoes",
+        "name": "Arizona Soft Footbed Suede Leather",
+        "brand": "Birkenstock",
+        "price": 154.95,
+        "url": "https://www.birkenstock.com/us/search?q=Arizona+Soft+Footbed+Suede+Leather"
+      },
+      {
+        "kind": "hat",
+        "name": "Center Dent Panama Fedora",
+        "brand": "Stetson",
+        "price": 210,
+        "url": "https://stetson.com/search?q=Center+Dent+Panama+Fedora"
+      }
+    ]
+  },
+  {
+    "id": "sweater-satin",
+    "title": "Sweater & Satin",
+    "gender": "women",
+    "categories": [
+      "smart-casual",
+      "date-night"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Cream soft-knit crewneck sweater with a slightly cropped, relaxed fit; black satin wide-leg pull-on trousers that skim the floor; black leather mary jane flats with a thin strap; small gold hoop earrings.",
+    "scenes": [
+      "sitting at a candlelit restaurant table",
+      "walking past holiday-lit shop windows at night",
+      "standing on a balcony with city lights behind"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "A&F Madeline Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 65,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=A%26F+Madeline+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "A&F Gemma Satin Wide Leg Pull-On Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=A%26F+Gemma+Satin+Wide+Leg+Pull-On+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Day Mary Jane",
+        "brand": "Everlane",
+        "price": 128,
+        "url": "https://www.everlane.com/search?q=The+Day+Mary+Jane"
+      }
+    ]
+  },
+  {
+    "id": "white-tee-jeans",
+    "title": "Tee & Jeans",
+    "gender": "women",
+    "categories": [
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "outfit_prompt": "Boxy white heavyweight cotton crewneck tee tucked into high-rise mid-blue straight-leg jeans with a button fly; brown leather belt with a brass buckle; off-white canvas low-top sneakers with black trim; black acetate wayfarer sunglasses.",
+    "scenes": [
+      "walking a dog through a sunny neighborhood",
+      "sitting on a park bench with an iced coffee",
+      "standing outside a corner bodega in the morning"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Box-Cut Tee in Essential Cotton",
+        "brand": "Everlane",
+        "price": 30,
+        "url": "https://www.everlane.com/search?q=The+Box-Cut+Tee+in+Essential+Cotton"
+      },
+      {
+        "kind": "bottom",
+        "name": "501 Original Fit Women's Jeans",
+        "brand": "Levi's",
+        "price": 98,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+501+Original+Fit+Women%27s+Jeans"
+      },
+      {
+        "kind": "shoes",
+        "name": "Chuck 70 Vintage Canvas",
+        "brand": "Converse",
+        "price": 90,
+        "url": "https://www.google.com/search?tbm=shop&q=Converse+Chuck+70+Vintage+Canvas"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "breton-weekend",
+    "title": "Breton Weekend",
+    "gender": "women",
+    "categories": [
+      "casual",
+      "vacation"
+    ],
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "outfit_prompt": "Navy-and-white striped heavyweight cotton boat-neck long-sleeve top with a relaxed fit; high-waisted white straight-leg jeans with a cropped ankle; white leather low-top sneakers; red cotton bandana tied at the neck; black wayfarer sunglasses.",
+    "scenes": [
+      "walking along a harbor with fishing boats",
+      "biking slowly down a coastal village lane",
+      "sitting on a sea wall with a paper cup of coffee"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Minquiers Modern Breton Shirt",
+        "brand": "Saint James",
+        "price": 139,
+        "url": "https://us.saint-james.com/search?q=Minquiers+Modern+Breton+Shirt"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Perfect Vintage Jean in Tile White",
+        "brand": "Madewell",
+        "price": 128,
+        "url": "https://www.google.com/search?tbm=shop&q=Madewell+The+Perfect+Vintage+Jean+in+Tile+White"
+      },
+      {
+        "kind": "shoes",
+        "name": "Campo Sneaker",
+        "brand": "Veja",
+        "price": 165,
+        "url": "https://www.google.com/search?tbm=shop&q=Veja+Campo+Sneaker"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "picnic-sundress",
+    "title": "Picnic Sundress",
+    "gender": "women",
+    "categories": [
+      "casual",
+      "vacation"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "White cotton midi sundress with a fitted bodice and full gathered skirt, under a mid-blue denim trucker jacket draped over the shoulders; tan suede two-strap cork-footbed sandals; cream cotton bucket hat.",
+    "scenes": [
+      "spreading a blanket for a picnic in a sunny meadow",
+      "walking along a lakeside path in the afternoon",
+      "sitting on a wooden dock with feet dangling"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "100% Cotton A&F Bra-Free Dylan Midi Dress",
+        "brand": "Abercrombie & Fitch",
+        "price": 120,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=100%25+Cotton+A%26F+Bra-Free+Dylan+Midi+Dress"
+      },
+      {
+        "kind": "outerwear",
+        "name": "Original Trucker Jacket",
+        "brand": "Levi's",
+        "price": 98,
+        "url": "https://www.google.com/search?tbm=shop&q=Levi%27s+Original+Trucker+Jacket"
+      },
+      {
+        "kind": "shoes",
+        "name": "Arizona Soft Footbed Suede Leather",
+        "brand": "Birkenstock",
+        "price": 154.95,
+        "url": "https://www.birkenstock.com/us/search?q=Arizona+Soft+Footbed+Suede+Leather"
+      },
+      {
+        "kind": "hat",
+        "name": "Washed Bucket Hat",
+        "brand": "Kangol",
+        "price": 50,
+        "url": "https://kangol.com/search?q=Washed+Bucket+Hat"
+      }
+    ]
+  },
+  {
+    "id": "cozy-sunday",
+    "title": "Cozy Sunday",
+    "gender": "women",
+    "categories": [
+      "casual",
+      "athleisure"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Light grey chunky cotton-blend cable-knit cardigan worn open over a white tee; light brown heather wide-leg sweatpants; chestnut suede low slipper-mules with a fleece lining and braided trim; ash-grey ribbed knit beanie.",
+    "scenes": [
+      "sitting on a window seat with a book and tea",
+      "walking to a neighborhood bakery on a frosty morning",
+      "standing in a sunny kitchen holding a mug"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Airspun Cotton-Blend Cable Cardigan",
+        "brand": "Abercrombie & Fitch",
+        "price": 100,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Airspun+Cotton-Blend+Cable+Cardigan"
+      },
+      {
+        "kind": "top",
+        "name": "The Box-Cut Tee in Essential Cotton",
+        "brand": "Everlane",
+        "price": 30,
+        "url": "https://www.everlane.com/search?q=The+Box-Cut+Tee+in+Essential+Cotton"
+      },
+      {
+        "kind": "bottom",
+        "name": "Sunday High Rise Wide Leg Sweatpant",
+        "brand": "Abercrombie & Fitch",
+        "price": 70,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Sunday+High+Rise+Wide+Leg+Sweatpant"
+      },
+      {
+        "kind": "shoes",
+        "name": "Tasman Slipper",
+        "brand": "UGG",
+        "price": 110,
+        "url": "https://www.google.com/search?tbm=shop&q=UGG+Tasman+Slipper"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "leather-sambas",
+    "title": "Leather & Sambas",
+    "gender": "women",
+    "categories": [
+      "streetwear",
+      "casual"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Oversized black leather biker jacket with silver zips and a belted hem, worn open over a white crewneck tee; loose low-rise mid-wash ultra-baggy jeans; black leather low-top terrace sneakers with white stripes and gum soles; slim black oval sunglasses.",
+    "scenes": [
+      "walking through a busy downtown crosswalk",
+      "standing outside a coffee shop with a takeaway cup",
+      "sitting on the steps of a city plaza"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Balfern Leather Biker Jacket",
+        "brand": "AllSaints",
+        "price": 549,
+        "url": "https://www.allsaints.com/us/search/?q=Balfern+Leather+Biker+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "The Box-Cut Tee in Essential Cotton",
+        "brand": "Everlane",
+        "price": 30,
+        "url": "https://www.everlane.com/search?q=The+Box-Cut+Tee+in+Essential+Cotton"
+      },
+      {
+        "kind": "bottom",
+        "name": "Low Rise Ultra Loose Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Low+Rise+Ultra+Loose+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Samba OG Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Samba+OG+Shoes"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Oval RB3547",
+        "brand": "Ray-Ban",
+        "price": 189,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Oval+RB3547"
+      }
+    ]
+  },
+  {
+    "id": "track-jacket",
+    "title": "Track Jacket",
+    "gender": "women",
+    "categories": [
+      "streetwear",
+      "athleisure"
+    ],
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "outfit_prompt": "Burgundy tricot zip track jacket with three white stripes on the sleeves, zipped to the chest; light-wash high-rise relaxed 90s jeans; navy suede low-top sneakers with white stripes; small black shoulder bag.",
+    "scenes": [
+      "walking past a corner newsstand in the city",
+      "sitting on a bench outside a train station",
+      "standing near a park football pitch"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Adicolor Classics Firebird Track Top",
+        "brand": "Adidas",
+        "price": 85,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Adicolor+Classics+Firebird+Track+Top"
+      },
+      {
+        "kind": "bottom",
+        "name": "High Rise 90s Relaxed Jean",
+        "brand": "Abercrombie & Fitch",
+        "price": 90,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=High+Rise+90s+Relaxed+Jean"
+      },
+      {
+        "kind": "shoes",
+        "name": "Gazelle Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Gazelle+Shoes"
+      }
+    ]
+  },
+  {
+    "id": "puffer-cargo",
+    "title": "Puffer & Cargo",
+    "gender": "women",
+    "categories": [
+      "streetwear",
+      "outdoor"
+    ],
+    "seasons": [
+      "winter",
+      "fall"
+    ],
+    "outfit_prompt": "Cropped glossy black down puffer jacket with a high funnel collar, zipped up; taupe twill barrel-leg pull-on pants with a curved leg; grey-and-cream chunky retro running sneakers with suede overlays; charcoal ribbed knit beanie.",
+    "scenes": [
+      "walking down a snowy city street at dusk",
+      "standing outside a bagel shop on a cold morning",
+      "crossing a bridge with the skyline behind"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "The Super Puff Shorty",
+        "brand": "Aritzia",
+        "price": 250,
+        "url": "https://www.google.com/search?tbm=shop&q=Aritzia+The+Super+Puff+Shorty"
+      },
+      {
+        "kind": "bottom",
+        "name": "Twill Barrel Pull-On Pant",
+        "brand": "Abercrombie & Fitch",
+        "price": 75,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Twill+Barrel+Pull-On+Pant"
+      },
+      {
+        "kind": "shoes",
+        "name": "9060",
+        "brand": "New Balance",
+        "price": 150,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+9060"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "trail-fleece",
+    "title": "Trail Fleece",
+    "gender": "women",
+    "categories": [
+      "outdoor",
+      "athleisure"
+    ],
+    "seasons": [
+      "fall",
+      "spring"
+    ],
+    "outfit_prompt": "Cream deep-pile fleece zip jacket with a contrasting dark chest pocket and trim; black high-waisted 7/8-length smooth leggings; grey-and-black trail running shoes with chunky lugged soles and quick laces; dark green washed canvas baseball cap.",
+    "scenes": [
+      "walking a forest trail in the morning light",
+      "standing at a scenic overlook above a valley",
+      "sitting on a log near a creek"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Women's Retro Pile Fleece Jacket",
+        "brand": "Patagonia",
+        "price": 149,
+        "url": "https://www.google.com/search?tbm=shop&q=Patagonia+Women%27s+Retro+Pile+Fleece+Jacket"
+      },
+      {
+        "kind": "bottom",
+        "name": "7/8 High-Waist Airlift Legging",
+        "brand": "Alo",
+        "price": 134,
+        "url": "https://www.aloyoga.com/search?q=7%2F8+High-Waist+Airlift+Legging"
+      },
+      {
+        "kind": "shoes",
+        "name": "XT-6",
+        "brand": "Salomon",
+        "price": 200,
+        "url": "https://www.google.com/search?tbm=shop&q=Salomon+XT-6"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "country-wax",
+    "title": "Country Wax",
+    "gender": "women",
+    "categories": [
+      "outdoor",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Sage-green waxed cotton jacket with a brown corduroy collar and flap pockets, worn open over a cream cashmere crewneck sweater; dark indigo high-rise straight-leg jeans tucked into glossy black tall rubber rain boots.",
+    "scenes": [
+      "walking a muddy country lane with a dog",
+      "standing at a farm gate on a misty morning",
+      "walking through a village street after rain"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Beadnell Waxed Jacket",
+        "brand": "Barbour",
+        "price": 415,
+        "url": "https://www.barbour.com/us/search?q=Beadnell+Waxed+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Mongolian Cashmere Crewneck Sweater",
+        "brand": "Quince",
+        "price": 50,
+        "url": "https://www.quince.com/search?q=Mongolian+Cashmere+Crewneck+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "The Way-High Jean 2.0",
+        "brand": "Everlane",
+        "price": 88,
+        "url": "https://www.everlane.com/search?q=The+Way-High+Jean+2.0"
+      },
+      {
+        "kind": "shoes",
+        "name": "Original Tall Rain Boots",
+        "brand": "Hunter",
+        "price": 175,
+        "url": "https://www.google.com/search?tbm=shop&q=Hunter+Original+Tall+Rain+Boots"
+      }
+    ]
+  },
+  {
+    "id": "snow-day",
+    "title": "Snow Day",
+    "gender": "women",
+    "categories": [
+      "outdoor",
+      "casual"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Glossy black boxy down puffer jacket with a stand collar; cream chunky knit turtleneck sweater underneath; black fleece-lined high-waisted leggings; tall waterproof black winter boots with a faux-fur cuff; burgundy ribbed knit beanie.",
+    "scenes": [
+      "building a snowman in a snowy backyard",
+      "walking through a snowy park with trees",
+      "standing on a mountain-town street with snowflakes falling"
+    ],
+    "items": [
+      {
+        "kind": "outerwear",
+        "name": "Women's 1996 Retro Nuptse Jacket",
+        "brand": "The North Face",
+        "price": 320,
+        "url": "https://www.google.com/search?tbm=shop&q=The+North+Face+Women%27s+1996+Retro+Nuptse+Jacket"
+      },
+      {
+        "kind": "top",
+        "name": "Cotton-Wool Blend Roll Neck Crew Sweater",
+        "brand": "Abercrombie & Fitch",
+        "price": 85,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=Cotton-Wool+Blend+Roll+Neck+Crew+Sweater"
+      },
+      {
+        "kind": "bottom",
+        "name": "Airlift Winter Warm High-Waist Legging",
+        "brand": "Alo",
+        "price": 144,
+        "url": "https://www.aloyoga.com/search?q=Airlift+Winter+Warm+High-Waist+Legging"
+      },
+      {
+        "kind": "shoes",
+        "name": "Joan of Arctic Boot",
+        "brand": "Sorel",
+        "price": 210,
+        "url": "https://www.google.com/search?tbm=shop&q=Sorel+Joan+of+Arctic+Boot"
+      },
+      {
+        "kind": "hat",
+        "name": "Acrylic Watch Hat",
+        "brand": "Carhartt WIP",
+        "price": 35,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Acrylic+Watch+Hat"
+      }
+    ]
+  },
+  {
+    "id": "studio-to-street",
+    "title": "Studio to Street",
+    "gender": "women",
+    "categories": [
+      "athleisure",
+      "casual"
+    ],
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Soft mocha-brown fleece crewneck sweatshirt in a relaxed fit with ribbed cuffs; high-waisted black 7/8 sculpting leggings; white-and-grey chunky retro running sneakers with silver accents; black washed canvas baseball cap; white crew socks.",
+    "scenes": [
+      "walking out of a pilates studio with a water bottle",
+      "ordering at a juice bar",
+      "crossing a sunny parking lot to a car"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Accolade Crew Neck Pullover",
+        "brand": "Alo",
+        "price": 138,
+        "url": "https://www.aloyoga.com/search?q=Accolade+Crew+Neck+Pullover"
+      },
+      {
+        "kind": "bottom",
+        "name": "7/8 High-Waist Airlift Legging",
+        "brand": "Alo",
+        "price": 134,
+        "url": "https://www.aloyoga.com/search?q=7%2F8+High-Waist+Airlift+Legging"
+      },
+      {
+        "kind": "shoes",
+        "name": "530",
+        "brand": "New Balance",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=New+Balance+530"
+      },
+      {
+        "kind": "hat",
+        "name": "Canvas Cap",
+        "brand": "Carhartt WIP",
+        "price": 65,
+        "url": "https://us.carhartt-wip.com/en-us/search?q=Canvas+Cap"
+      }
+    ]
+  },
+  {
+    "id": "match-point",
+    "title": "Match Point",
+    "gender": "women",
+    "categories": [
+      "athleisure",
+      "vacation"
+    ],
+    "seasons": [
+      "summer",
+      "spring"
+    ],
+    "outfit_prompt": "White fitted short-sleeve performance tee with a crew neck; white pleated tennis skirt with built-in shorts; white leather low-top court sneakers with a green heel tab; white cotton baseball cap; white ankle socks; hair in a high ponytail.",
+    "scenes": [
+      "standing on a tennis court in bright sun with a racket",
+      "sitting courtside on a bench with a towel",
+      "walking along a resort path lined with palms"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Swiftly Tech Short-Sleeve Shirt 2.0",
+        "brand": "Lululemon",
+        "price": 68,
+        "url": "https://www.google.com/search?tbm=shop&q=Lululemon+Swiftly+Tech+Short-Sleeve+Shirt+2.0"
+      },
+      {
+        "kind": "bottom",
+        "name": "Match Point Tennis Skirt",
+        "brand": "Alo",
+        "price": 78,
+        "url": "https://www.aloyoga.com/search?q=Match+Point+Tennis+Skirt"
+      },
+      {
+        "kind": "shoes",
+        "name": "Stan Smith Shoes",
+        "brand": "Adidas",
+        "price": 100,
+        "url": "https://www.google.com/search?tbm=shop&q=Adidas+Stan+Smith+Shoes"
+      },
+      {
+        "kind": "hat",
+        "name": "Nike Dri-FIT Club Unstructured Cap",
+        "brand": "Nike",
+        "price": 28,
+        "url": "https://www.nike.com/w?q=Nike+Dri-FIT+Club+Unstructured+Cap"
+      }
+    ]
+  },
+  {
+    "id": "scuba-align",
+    "title": "Scuba & Align",
+    "gender": "women",
+    "categories": [
+      "athleisure"
+    ],
+    "seasons": [
+      "fall",
+      "winter",
+      "spring"
+    ],
+    "outfit_prompt": "Oversized heather-grey cotton fleece half-zip hoodie with a kangaroo pocket and thumbholes; black buttery-soft high-rise ankle-length leggings; clean white leather low-top sneakers; black acetate wayfarer sunglasses; hair in a loose claw clip.",
+    "scenes": [
+      "walking a dog along a beach path on a cool morning",
+      "picking up groceries at a farmers market",
+      "stretching on a yoga mat on a sunny deck"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Scuba Oversized Half-Zip Hoodie",
+        "brand": "Lululemon",
+        "price": 128,
+        "url": "https://www.google.com/search?tbm=shop&q=Lululemon+Scuba+Oversized+Half-Zip+Hoodie"
+      },
+      {
+        "kind": "bottom",
+        "name": "Align High-Rise Pant 25\"",
+        "brand": "Lululemon",
+        "price": 98,
+        "url": "https://www.google.com/search?tbm=shop&q=Lululemon+Align+High-Rise+Pant+25"
+      },
+      {
+        "kind": "shoes",
+        "name": "Nike Air Force 1 '07",
+        "brand": "Nike",
+        "price": 115,
+        "url": "https://www.nike.com/w?q=Nike+Air+Force+1+%2707"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      }
+    ]
+  },
+  {
+    "id": "linen-set",
+    "title": "Linen Set",
+    "gender": "women",
+    "categories": [
+      "vacation",
+      "casual"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "outfit_prompt": "Matching sand-beige linen set: relaxed long-sleeve button-down shirt worn open over a white tank top, with high-waisted wide-leg drawstring linen trousers; tan leather thong sandals with a cork footbed; gold round metal sunglasses.",
+    "scenes": [
+      "walking down a narrow whitewashed street on a Greek island",
+      "sitting at a seaside taverna table",
+      "standing on a boat deck in afternoon sun"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Must-Have Shirt in Linen",
+        "brand": "Everlane",
+        "price": 88,
+        "url": "https://www.everlane.com/search?q=The+Must-Have+Shirt+in+Linen"
+      },
+      {
+        "kind": "bottom",
+        "name": "100% European Linen Pants",
+        "brand": "Quince",
+        "price": 42,
+        "url": "https://www.quince.com/search?q=100%25+European+Linen+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Gizeh Birko-Flor",
+        "brand": "Birkenstock",
+        "price": 110,
+        "url": "https://www.birkenstock.com/us/search?q=Gizeh+Birko-Flor"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Round Metal RB3447",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Round+Metal+RB3447"
+      }
+    ]
+  },
+  {
+    "id": "riviera-slip",
+    "title": "Riviera Slip",
+    "gender": "women",
+    "categories": [
+      "vacation",
+      "date-night"
+    ],
+    "seasons": [
+      "summer"
+    ],
+    "outfit_prompt": "Champagne washable silk bias-cut slip dress falling to mid-calf with thin adjustable straps and a cowl neckline; flat tan leather thong sandals; black acetate wayfarer sunglasses; round woven wicker basket bag with leather straps.",
+    "scenes": [
+      "walking along a seaside promenade at sunset",
+      "sitting at an outdoor restaurant table by the water",
+      "standing on a balcony with a sea view"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "100% Washable Silk Slip Dress",
+        "brand": "Quince",
+        "price": 89.9,
+        "url": "https://www.quince.com/search?q=100%25+Washable+Silk+Slip+Dress"
+      },
+      {
+        "kind": "shoes",
+        "name": "Gizeh Birko-Flor",
+        "brand": "Birkenstock",
+        "price": 110,
+        "url": "https://www.birkenstock.com/us/search?q=Gizeh+Birko-Flor"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Original Wayfarer Classic RB2140",
+        "brand": "Ray-Ban",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Original+Wayfarer+Classic+RB2140"
+      },
+      {
+        "kind": "bag",
+        "name": "Wicker Basket Bag",
+        "brand": "Mango",
+        "price": 59.99,
+        "url": "https://www.google.com/search?tbm=shop&q=Mango+Wicker+Basket+Bag"
+      }
+    ]
+  },
+  {
+    "id": "apres-ski",
+    "title": "Après-Ski",
+    "gender": "women",
+    "categories": [
+      "vacation",
+      "outdoor"
+    ],
+    "seasons": [
+      "winter"
+    ],
+    "outfit_prompt": "Oversized cream cashmere crewneck sweater with dropped shoulders; black fleece-lined high-waisted leggings; chestnut sheepskin short pull-on boots with a suede finish; gold-rim aviator sunglasses with dark lenses pushed up on the head.",
+    "scenes": [
+      "standing on a snowy chalet balcony with mountains behind",
+      "walking through a ski village at dusk",
+      "sitting by a fire in a wooden lodge"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "Mongolian Cashmere Oversized Crewneck",
+        "brand": "Quince",
+        "price": 80,
+        "url": "https://www.quince.com/search?q=Mongolian+Cashmere+Oversized+Crewneck"
+      },
+      {
+        "kind": "bottom",
+        "name": "Airlift Winter Warm High-Waist Legging",
+        "brand": "Alo",
+        "price": 144,
+        "url": "https://www.aloyoga.com/search?q=Airlift+Winter+Warm+High-Waist+Legging"
+      },
+      {
+        "kind": "shoes",
+        "name": "Classic Short II Boot",
+        "brand": "UGG",
+        "price": 180,
+        "url": "https://www.google.com/search?tbm=shop&q=UGG+Classic+Short+II+Boot"
+      },
+      {
+        "kind": "eyewear",
+        "name": "Aviator Classic RB3025",
+        "brand": "Ray-Ban",
+        "price": 183,
+        "url": "https://www.google.com/search?tbm=shop&q=Ray-Ban+Aviator+Classic+RB3025"
+      }
+    ]
+  },
+  {
+    "id": "ruby-satin",
+    "title": "Ruby Satin",
+    "gender": "women",
+    "categories": [
+      "date-night",
+      "formal"
+    ],
+    "seasons": [
+      "winter",
+      "fall"
+    ],
+    "outfit_prompt": "Deep ruby-red satin high-neck mini dress with long sleeves and a soft draped bodice; sheer black tights; black leather mary jane flats with a thin strap; chunky gold hoop earrings; small black leather shoulder bag.",
+    "scenes": [
+      "standing by a lit Christmas tree at a holiday party",
+      "walking into a restaurant on a winter evening",
+      "sitting in a velvet booth at a cocktail bar"
+    ],
+    "items": [
+      {
+        "kind": "dress",
+        "name": "High Neck Satin Mini Dress",
+        "brand": "Abercrombie & Fitch",
+        "price": 80,
+        "url": "https://www.abercrombie.com/shop/us/search?searchTerm=High+Neck+Satin+Mini+Dress"
+      },
+      {
+        "kind": "shoes",
+        "name": "The Day Mary Jane",
+        "brand": "Everlane",
+        "price": 128,
+        "url": "https://www.everlane.com/search?q=The+Day+Mary+Jane"
+      },
+      {
+        "kind": "accessory",
+        "name": "Charlotte Bold Hoops",
+        "brand": "Mejuri",
+        "price": 98,
+        "url": "https://mejuri.com/search?q=Charlotte+Bold+Hoops"
+      }
+    ]
+  },
+  {
+    "id": "black-turtleneck-night",
+    "title": "Black on Black",
+    "gender": "women",
+    "categories": [
+      "date-night",
+      "smart-casual"
+    ],
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "outfit_prompt": "Fitted black cashmere turtleneck sweater tucked into black faux-leather straight-leg trousers; black chunky smooth leather lace-up platform boots; long black mac coat draped over the shoulders; small gold hoop earrings.",
+    "scenes": [
+      "walking along a wet city street at night under neon signs",
+      "standing at the bar of a jazz club",
+      "stepping out of a theater after a show"
+    ],
+    "items": [
+      {
+        "kind": "top",
+        "name": "The Boxy Turtleneck in Cashmere",
+        "brand": "Everlane",
+        "price": 131,
+        "url": "https://www.everlane.com/search?q=The+Boxy+Turtleneck+in+Cashmere"
+      },
+      {
+        "kind": "bottom",
+        "name": "Faux Leather Straight Leg Pants",
+        "brand": "Zara",
+        "price": 59.9,
+        "url": "https://www.zara.com/us/en/search?searchTerm=Faux+Leather+Straight+Leg+Pants"
+      },
+      {
+        "kind": "shoes",
+        "name": "Jadon Boot Smooth Leather Platforms",
+        "brand": "Dr. Martens",
+        "price": 210,
+        "url": "https://www.google.com/search?tbm=shop&q=Dr.+Martens+Jadon+Boot+Smooth+Leather+Platforms"
+      },
+      {
+        "kind": "outerwear",
+        "name": "The Mac Coat",
+        "brand": "Everlane",
+        "price": 198,
+        "url": "https://www.everlane.com/search?q=The+Mac+Coat"
+      }
+    ]
+  }
+]
