@@ -5,16 +5,34 @@ import { b64ToBytes, bytesToB64 } from './util';
 export interface RefImage { id: string; mime: string; bytes: ArrayBuffer }
 export interface GenResult { bytes: ArrayBuffer; mime: string; cost: number | null; model: string; ms: number }
 
-// Mostly three-quarter shots: the face gets ~2x the pixels of a full-length shot,
-// which is what keeps likeness high. One in four is full length to show shoes.
-const FRAMINGS = [
-  'Three-quarter length shot from the top of the head to just below the knees, camera at chest height about two meters away, so the face is clearly visible and sharp. Relaxed natural stance, looking toward the camera.',
-  'Three-quarter length shot from the head to mid-thigh, walking toward the camera, face clearly visible and in focus, natural expression.',
-  'Full-length shot from head to shoes, taken from a few steps away at chest height, face still clearly visible. Relaxed natural stance, looking toward the camera.',
-  'Three-quarter length shot from the head to just below the knees, leaning casually against something in the scene, easy half smile, face sharp and clearly visible.',
+// Candid moments, not poses. Faces stay visible (likeness needs pixels), but
+// people are doing things: walking, laughing, eating, talking.
+const MOMENTS = [
+  'mid-stride walking past the camera, glancing slightly to the side, caught in motion',
+  'laughing genuinely at something someone just said off-camera, eyes crinkled, head turned a little',
+  'taking a bite of food that fits the setting (a pastry, a slice, a taco, a sandwich), caught mid-bite and amused about being photographed',
+  'sipping a coffee or a drink that fits the setting, eyes over the cup, relaxed',
+  'mid-conversation with a friend just out of frame, gesturing with one hand, animated and natural',
+  'looking down at their phone and breaking into a smile at something on the screen',
+  'adjusting a sleeve or cuff while walking, glancing up toward the camera with a half smile',
+  'sitting and leaning forward, elbows on knees or on a table, listening and smiling',
+  'turning back over their shoulder toward the camera as if someone just called their name, easy smile',
+  'holding a door or stepping off a curb, in the middle of going somewhere',
+  'leaning on a railing or wall looking out at the view, face in three-quarter profile, content',
+  'carrying something everyday (a tote, a coffee, flowers, a paper bag of groceries) while walking and chatting',
 ];
 
-const STYLE = 'Style: an ordinary candid photo taken by a friend on a modern phone. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing. Not a fashion campaign, no studio lighting, no retouching, no text, no visible logos. Nobody else in focus.';
+const FRAMES = [
+  'Framed from the head to just below the knees, as a friend would shoot it from a couple of meters away.',
+  'Framed from the head to mid-thigh, slightly off to one side, like a quick snap from across the table or sidewalk.',
+  'Framed from the head to just below the knees, camera at chest height, a little off-center.',
+  'Full length from head to shoes, from a few steps away.',
+];
+
+// A very slight, believable lift: them on a good day, never a different person.
+const GOOD_DAY = 'Show them on a genuinely good day: well-rested, relaxed, a warm natural smile that reaches the eyes, good posture, neatly groomed, flattering soft natural light. Keep this to the smallest believable amount: no face reshaping, no slimming, no skin smoothing, no change to skin tone, features, age or body; anyone who knows them must instantly recognize them, just looking their best.';
+
+const STYLE = 'Style: a real candid photo a friend took on a modern phone, not posed and not looking like a photoshoot. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing, shallow phone-camera depth. The face is clearly visible and in focus even though they are not posing. No studio lighting, no text, no visible logos. Nobody else in focus.';
 
 function heightText(p: Profile): string {
   if (!p.height_cm) return '';
@@ -41,7 +59,9 @@ export function buildPrompt(look: Look, scene: string, p: Profile, seed: number)
     glasses,
     `They are wearing: ${look.outfit_prompt}`,
     `Setting: ${scene}.`,
-    FRAMINGS[seed % FRAMINGS.length],
+    `Moment: ${MOMENTS[seed % MOMENTS.length]}. Adapt it naturally to the setting and the outfit.`,
+    FRAMES[Math.floor(seed / MOMENTS.length) % FRAMES.length],
+    GOOD_DAY,
     STYLE,
   ].filter(Boolean).join('\n');
 }
@@ -52,7 +72,7 @@ export function buildPreviewPrompt(kind: 'face' | 'body', p: Profile): string {
   const shot = kind === 'face'
     ? `A clear, natural close-up portrait from the chest up, facing the camera straight on with a relaxed slight smile, wearing a plain light grey crew-neck t-shirt.${glasses} Soft window daylight, plain off-white wall behind.`
     : `A full-length photo from head to shoes, standing straight and relaxed, front view, arms at their sides, wearing a plain white crew-neck t-shirt, dark blue straight jeans and white sneakers.${glasses} Plain light wall and floor, even daylight, so their height and build are easy to read.`;
-  return [...identity(p), shot, 'Ordinary phone photo, true-to-life skin tone and texture, no retouching, no beautification, no text.'].join('\n');
+  return [...identity(p), shot, GOOD_DAY, 'Ordinary phone photo, true-to-life skin tone and texture, no heavy retouching, no text.'].join('\n');
 }
 
 async function openrouter(env: Env, prompt: string, refs: RefImage[]): Promise<GenResult> {
