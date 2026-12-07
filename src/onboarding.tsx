@@ -279,6 +279,14 @@ export function ProfileFields({ profile, onChange }: { profile: Profile; onChang
         </div>
       </div>
       <div class="field">
+        <label>Budget <span class="faint">· which version of each piece we link you to</span></label>
+        <div class="seg">
+          {([['budget', 'Affordable'], ['mid', 'Mid-range'], ['premium', 'Premium']] as const).map(([v, l]) => (
+            <button class={(profile.budget || 'mid') === v ? 'on' : ''} onClick={() => set('budget', v)}>{l}</button>
+          ))}
+        </div>
+      </div>
+      <div class="field">
         <label>Height</label>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
           <span class="height-val">{fmtHeight(h)}</span><span class="muted small">{h} cm</span>

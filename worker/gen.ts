@@ -1,38 +1,71 @@
 // Image generation: prompt building + providers (OpenRouter default, Runpod optional).
 import type { Env, Look, Profile } from './types';
 import { b64ToBytes, bytesToB64 } from './util';
+import posesData from '../catalog/poses.json';
+
+// Poses described from real candid photos (scripts/describe_poses.py). Empty until
+// someone adds example photos; then about half of all looks use one.
+const POSES = posesData as { posture: string; body: string; face: string; smile: string }[];
 
 export interface RefImage { id: string; mime: string; bytes: ArrayBuffer }
 export interface GenResult { bytes: ArrayBuffer; mime: string; cost: number | null; model: string; ms: number }
 
-// Candid moments, not poses. Faces stay visible (likeness needs pixels), but
-// people are doing things: walking, laughing, eating, talking.
-const MOMENTS = [
-  'mid-stride walking past the camera, glancing slightly to the side, caught in motion',
-  'laughing genuinely at something someone just said off-camera, eyes crinkled, head turned a little',
-  'taking a bite of food that fits the setting (a pastry, a slice, a taco, a sandwich), caught mid-bite and amused about being photographed',
-  'sipping a coffee or a drink that fits the setting, eyes over the cup, relaxed',
-  'mid-conversation with a friend just out of frame, gesturing with one hand, animated and natural',
-  'looking down at their phone and breaking into a smile at something on the screen',
-  'adjusting a sleeve or cuff while walking, glancing up toward the camera with a half smile',
-  'sitting and leaning forward, elbows on knees or on a table, listening and smiling',
-  'turning back over their shoulder toward the camera as if someone just called their name, easy smile',
-  'holding a door or stepping off a curb, in the middle of going somewhere',
-  'leaning on a railing or wall looking out at the view, face in three-quarter profile, content',
-  'carrying something everyday (a tote, a coffee, flowers, a paper bag of groceries) while walking and chatting',
+// Body and face are chosen independently so photos don't all look alike.
+// Everyone is standing, walking or sitting; expressions run from a straight,
+// model-like face to an unposed laugh, and the smile is only sometimes there.
+const BODY: { w: number; text: string }[] = [
+  { w: 3, text: 'standing with their weight on one leg, one hand in a pocket' },
+  { w: 2, text: 'standing with a shoulder leaned against a wall or doorway' },
+  { w: 2, text: 'standing, turned slightly sideways to the camera, one hand fixing a collar, cuff or jacket' },
+  { w: 1, text: 'standing with arms loosely crossed' },
+  { w: 3, text: 'walking toward the camera mid-stride' },
+  { w: 2, text: 'walking past the camera, body in profile, head turned slightly toward the camera' },
+  { w: 1, text: 'walking away and glancing back over their shoulder' },
+  { w: 2, text: 'sitting on steps or a low wall, forearms resting on their knees' },
+  { w: 2, text: 'sitting at a table, one arm resting on it, leaning back a little' },
+  { w: 1, text: 'sitting on a bench, relaxed, one leg stretched out' },
+];
+
+// The model exaggerates smiles (a "slight smile" comes out as a grin), so the mix
+// leans neutral and smiles are worded as barely there.
+const FACE: { w: number; text: string }[] = [
+  { w: 4, text: 'a calm, confident straight face like an off-duty model, mouth closed, no smile, looking at the camera' },
+  { w: 3, text: 'looking off to the side at something out of frame, relaxed, mouth closed, neutral expression' },
+  { w: 2, text: 'the faintest closed-mouth smile, barely there, eyes just past the camera' },
+  { w: 1, text: 'a soft closed-mouth smile toward the camera, no teeth' },
+  { w: 1, text: 'a quiet laugh at something a friend off-camera said, looking away from the camera' },
+  { w: 1, text: 'glancing down, neutral and relaxed' },
 ];
 
 const FRAMES = [
-  'Framed from the head to just below the knees, as a friend would shoot it from a couple of meters away.',
-  'Framed from the head to mid-thigh, slightly off to one side, like a quick snap from across the table or sidewalk.',
+  'Framed from the head to just below the knees, shot by a friend from a couple of meters away.',
+  'Framed from the head to mid-thigh, slightly off to one side, like a quick snap from across the street or table.',
   'Framed from the head to just below the knees, camera at chest height, a little off-center.',
   'Full length from head to shoes, from a few steps away.',
 ];
 
-// A very slight, believable lift: them on a good day, never a different person.
-const GOOD_DAY = 'Show them on a genuinely good day: well-rested, relaxed, a warm natural smile that reaches the eyes, good posture, neatly groomed, flattering soft natural light. Keep this to the smallest believable amount: no face reshaping, no slimming, no skin smoothing, no change to skin tone, features, age or body; anyone who knows them must instantly recognize them, just looking their best.';
+const NATURAL = 'Ignore the facial expressions in the reference photos; use the expression described here. Expression and pose must look completely natural and human: teeth not showing unless laughing, no grin, no frozen or exaggerated smile, no stiff catalog posing, no intense stare into the lens. Relaxed shoulders, natural hands.';
 
-const STYLE = 'Style: a real candid photo a friend took on a modern phone, not posed and not looking like a photoshoot. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing, shallow phone-camera depth. The face is clearly visible and in focus even though they are not posing. No studio lighting, no text, no visible logos. Nobody else in focus.';
+// A very slight, believable lift: them on a good day, never a different person.
+const GOOD_DAY = 'Show them on a good day: well-rested, good posture, neatly groomed, flattering soft natural light. Keep this to the smallest believable amount: no face reshaping, no slimming, no skin smoothing, no change to skin tone, features, age or body; anyone who knows them must instantly recognize them.';
+
+const STYLE = 'Style: a real candid photo a friend took on a modern phone, not a photoshoot. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing. The face is clearly visible and in focus. No studio lighting, no text, no visible logos. Nobody else in focus.';
+
+function rng(seed: number) {
+  let t = (seed * 2654435761) >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function weighted<T extends { w: number }>(list: T[], r: number): T {
+  const total = list.reduce((s, x) => s + x.w, 0);
+  let x = r * total;
+  for (const item of list) { if ((x -= item.w) < 0) return item; }
+  return list[list.length - 1];
+}
 
 function heightText(p: Profile): string {
   if (!p.height_cm) return '';
@@ -52,15 +85,25 @@ function identity(p: Profile): string[] {
 }
 
 export function buildPrompt(look: Look, scene: string, p: Profile, seed: number): string {
+  const r = rng(seed);
+  let body = weighted(BODY, r());
+  let face = weighted(FACE, r());
+  const frame = FRAMES[Math.floor(r() * FRAMES.length)];
+  if (POSES.length && r() < 0.5) {
+    const real = POSES[Math.floor(r() * POSES.length)];
+    body = { w: 1, text: real.body };
+    face = { w: 1, text: real.face };
+  }
   const glasses = p.glasses === 'always' && !/sunglasses|glasses|frames/i.test(look.outfit_prompt)
     ? 'They always wear their own glasses; keep them.' : '';
   return [
     ...identity(p),
     glasses,
     `They are wearing: ${look.outfit_prompt}`,
-    `Setting: ${scene}.`,
-    `Moment: ${MOMENTS[seed % MOMENTS.length]}. Adapt it naturally to the setting and the outfit.`,
-    FRAMES[Math.floor(seed / MOMENTS.length) % FRAMES.length],
+    `Setting: ${scene}. Use the setting only for the place and light; the pose below takes priority.`,
+    `Pose: ${body.text}; ${face.text}. Adapt it naturally to the setting.`,
+    NATURAL,
+    frame,
     GOOD_DAY,
     STYLE,
   ].filter(Boolean).join('\n');
@@ -70,7 +113,7 @@ export function buildPrompt(look: Look, scene: string, p: Profile, seed: number)
 export function buildPreviewPrompt(kind: 'face' | 'body', p: Profile): string {
   const glasses = p.glasses === 'always' ? ' Wearing their usual glasses.' : '';
   const shot = kind === 'face'
-    ? `A clear, natural close-up portrait from the chest up, facing the camera straight on with a relaxed slight smile, wearing a plain light grey crew-neck t-shirt.${glasses} Soft window daylight, plain off-white wall behind.`
+    ? `A clear, natural close-up portrait from the chest up, facing the camera straight on with a relaxed, natural resting expression (at most a very slight smile), wearing a plain light grey crew-neck t-shirt.${glasses} Soft window daylight, plain off-white wall behind.`
     : `A full-length photo from head to shoes, standing straight and relaxed, front view, arms at their sides, wearing a plain white crew-neck t-shirt, dark blue straight jeans and white sneakers.${glasses} Plain light wall and floor, even daylight, so their height and build are easy to read.`;
   return [...identity(p), shot, GOOD_DAY, 'Ordinary phone photo, true-to-life skin tone and texture, no heavy retouching, no text.'].join('\n');
 }

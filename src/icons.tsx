@@ -11,3 +11,5 @@ export const IconLock = ({ size = 16 }) => (<svg width={size} height={size} view
 export const IconArrow = ({ size = 16 }) => (<svg width={size} height={size} viewBox="0 0 24 24" {...s}><path d="M7 17L17 7M9 7h8v8" /></svg>);
 export const IconBack = ({ size = 22 }) => (<svg width={size} height={size} viewBox="0 0 24 24" {...s}><path d="M15 6l-6 6 6 6" /></svg>);
 export const IconUndo = ({ size = 22 }) => (<svg width={size} height={size} viewBox="0 0 24 24" {...s}><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>);
+export const IconDownload = ({ size = 18 }) => (<svg width={size} height={size} viewBox="0 0 24 24" {...s}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>);
+export const IconShare = ({ size = 18 }) => (<svg width={size} height={size} viewBox="0 0 24 24" {...s}><path d="M12 15V4M8 8l4-4 4 4" /><path d="M6 12v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7" /></svg>);

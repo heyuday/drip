@@ -1,4 +1,5 @@
-import type { Env, GenJob, Profile } from './types';
+import type { Env, GenJob, Item, Profile } from './types';
+import { itemUrl, storeName } from './retailers';
 import { json, rid, getCookie } from './util';
 import { analyzePerson, provider, type RefImage } from './gen';
 import { learn, eligible, type Weights } from './recommend';
@@ -8,20 +9,30 @@ import {
 } from './pipeline';
 
 const COOKIE = 'drape_sid';
+const GEN_SECONDS = 40;   // typical time for one image, queue included
 const MAX_REF_BYTES = 1_500_000;
 
-function cardOut(c: any) {
+function cardOut(c: any, env: Env) {
   const look = LOOK_BY_ID.get(c.look_id);
   if (!look) return null;
+  const tier = (items: Item[]) => ({
+    items: items.map((i) => ({ kind: i.kind, name: i.name, brand: i.brand, price: i.price, store: storeName(i), url: itemUrl(i, env, look.gender) })),
+    total: Math.round(items.reduce((s, i) => s + (i.price || 0), 0)),
+  });
   return {
     id: c.id,
     image: c.image_id ? `/i/${c.image_id}` : null,
     action: c.action,
     scene: c.scene,
+    rating: c.rating || null,
     look: {
       id: look.id, title: look.title, inspo: look.inspo, gender: look.gender,
-      categories: look.categories, seasons: look.seasons, items: look.items,
-      total: Math.round(look.items.reduce((s, i) => s + (i.price || 0), 0)),
+      categories: look.categories, seasons: look.seasons,
+      tiers: {
+        budget: tier(look.tiers?.budget || look.items),
+        mid: tier(look.items),
+        premium: tier(look.tiers?.premium || look.items),
+      },
     },
   };
 }
@@ -113,6 +124,7 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
     if (typeof body.build === 'string') next.build = body.build.slice(0, 20);
     if (typeof body.description === 'string') next.description = body.description.slice(0, 160);
     if (['never', 'sometimes', 'always'].includes(body.glasses)) next.glasses = body.glasses;
+    if (['budget', 'mid', 'premium'].includes(body.budget)) next.budget = body.budget;   // only changes links, not photos
     await env.DB.prepare('UPDATE users SET profile = ? WHERE id = ?').bind(JSON.stringify(next), user.id).run();
     // Cards rendered with the old body/profile are stale.
     if (next.height_cm !== profile.height_cm || next.build !== profile.build || next.description !== profile.description || next.glasses !== profile.glasses) {
@@ -171,7 +183,11 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
 
     let exhausted = false;
     if (body.top_up) {
-      const r = await fill(env, user, [{ filters, want: 4 }]);
+      // Keep enough cooking that a fast swiper never catches up: an image takes
+      // ~40s, so at one swipe every `pace` seconds we need ~40/pace in the pipe.
+      const pace = Number(body.pace);
+      const want = Number.isFinite(pace) && pace > 0 ? Math.min(10, Math.max(4, Math.ceil(GEN_SECONDS / pace) + 2)) : 4;
+      const r = await fill(env, user, [{ filters, want }]);
       exhausted = r.exhausted[0];
     }
     const { results } = await env.DB.prepare(
@@ -181,7 +197,7 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
       const look = LOOK_BY_ID.get(c.look_id);
       return look && matches(look, filters);
     });
-    const ready = mine.filter((c) => c.image_id && !have.has(c.id)).slice(0, 6).map(cardOut).filter(Boolean);
+    const ready = mine.filter((c) => c.image_id && !have.has(c.id)).slice(0, 6).map((c: any) => cardOut(c, env)).filter(Boolean);
     const pending = mine.filter((c) => !c.image_id).length;
     let error: string | undefined;
     if (!ready.length && !pending && !mine.some((c) => have.has(c.id))) {
@@ -208,7 +224,8 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
       env.DB.prepare('UPDATE users SET weights = ? WHERE id = ?').bind(JSON.stringify(weights), user.id),
     ];
     // Storage hygiene: we only keep pixels for looks people liked.
-    if (action === 'nope' && card.image_id) {
+    const rated = await env.DB.prepare('SELECT 1 FROM ratings WHERE card_id = ?').bind(card.id).first();
+    if (action === 'nope' && card.image_id && !rated) {
       ctx.waitUntil(env.IMAGES.delete(card.image_id));
       stmts.push(env.DB.prepare('UPDATE cards SET image_id = NULL WHERE id = ?').bind(card.id));
     }
@@ -223,11 +240,34 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
     return json({ ok: true });
   }
 
+  // "Looks real / looks off": a snapshot of image + prompt + verdict, kept for
+  // training a photo-quality model later. The image is kept (no expiry).
+  if (path === '/api/rate' && req.method === 'POST') {
+    const body = await req.json<any>().catch(() => ({}));
+    if (!['real', 'off'].includes(body.verdict)) return json({ error: 'bad verdict' }, 400);
+    const card = await env.DB.prepare('SELECT * FROM cards WHERE id = ? AND user_id = ?').bind(body.card_id, user.id).first<any>();
+    if (!card) return json({ error: 'not found' }, 404);
+    const reasons = (Array.isArray(body.reasons) ? body.reasons : []).map((r: unknown) => String(r).slice(0, 40)).slice(0, 8);
+    await env.DB.prepare(
+      `INSERT INTO ratings (card_id, user_id, look_id, image_id, prompt, model, verdict, reasons, note, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(card_id) DO UPDATE SET verdict = excluded.verdict, reasons = excluded.reasons, note = excluded.note, created_at = excluded.created_at`,
+    ).bind(card.id, user.id, card.look_id, card.image_id, card.prompt, card.model, body.verdict, JSON.stringify(reasons),
+      body.note ? String(body.note).slice(0, 300) : null, Date.now()).run();
+    if (card.image_id) {
+      ctx.waitUntil((async () => {
+        const r = await env.IMAGES.getWithMetadata<any>(card.image_id, 'arrayBuffer');
+        if (r.value) await env.IMAGES.put(card.image_id, r.value, { metadata: r.metadata });
+      })());
+    }
+    return json({ ok: true });
+  }
+
   if (path === '/api/saved' && req.method === 'GET') {
     const { results } = await env.DB.prepare(
       "SELECT * FROM cards WHERE user_id = ? AND action = 'like' AND image_id IS NOT NULL ORDER BY acted_at DESC LIMIT 200",
     ).bind(user.id).all<any>();
-    return json({ cards: results.map(cardOut).filter(Boolean) });
+    return json({ cards: results.map((c: any) => cardOut(c, env)).filter(Boolean) });
   }
 
   if (path === '/api/unsave' && req.method === 'POST') {
@@ -246,10 +286,12 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
 
   if (path === '/api/delete-me' && req.method === 'POST') {
     const { results } = await env.DB.prepare('SELECT image_id FROM cards WHERE user_id = ? AND image_id IS NOT NULL').bind(user.id).all<any>();
-    const ids = [...results.map((r) => r.image_id as string), ...(JSON.parse(user.refs || '[]') as string[])];
+    const rated = await env.DB.prepare('SELECT image_id FROM ratings WHERE user_id = ? AND image_id IS NOT NULL').bind(user.id).all<any>();
+    const ids = [...new Set([...results, ...rated.results].map((r) => r.image_id as string)), ...(JSON.parse(user.refs || '[]') as string[])];
     await Promise.all(ids.map((id) => env.IMAGES.delete(id)));
     await env.DB.batch([
       env.DB.prepare('DELETE FROM cards WHERE user_id = ?').bind(user.id),
+      env.DB.prepare('DELETE FROM ratings WHERE user_id = ?').bind(user.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
     ]);
     return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0` });

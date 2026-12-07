@@ -15,9 +15,11 @@ export interface Env {
   VISION_MODEL?: string;
   DAILY_USER_LIMIT?: string;     // generations per user per day
   DAILY_GLOBAL_LIMIT?: string;   // generations per day across everyone
+  AMAZON_TAG?: string;           // Amazon Associates tag, added to Amazon links
+  SKIMLINKS_ID?: string;         // Skimlinks publisher id: monetizes every other store link
 }
 
-export interface Item { kind: string; name: string; brand: string; price: number; url: string }
+export interface Item { kind: string; name: string; brand: string; price: number; url?: string; store?: string }
 export interface Look {
   id: string;
   title: string;
@@ -27,7 +29,9 @@ export interface Look {
   seasons: string[];
   outfit_prompt: string;
   scenes: string[];
-  items: Item[];
+  items: Item[];                                       // the mid-budget version
+  tiers?: { budget: Item[]; premium: Item[] };         // same outfit, cheaper / pricier pieces
+  style?: string;                                      // archetype, e.g. "dark academia" (variety)
 }
 
 export interface Profile {
@@ -39,6 +43,7 @@ export interface Profile {
   analyzed?: boolean;
   notes?: string;               // the person's own corrections ("I'm darker", "fuller beard")
   confirmed?: boolean;          // said "yes, that's me" to the preview
+  budget?: 'budget' | 'mid' | 'premium';   // which version of each look's pieces to show
 }
 
 export interface GenJob { card: string }

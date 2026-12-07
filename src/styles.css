@@ -181,3 +181,15 @@ img { display: block; }
 .pv-big img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .you-pv { display: flex; gap: 6px; margin: 14px 0 4px; }
 .you-pv img { width: 96px; height: 128px; object-fit: cover; border-radius: 10px; }
+
+/* ---------- sheet: save/share, price tiers, rating ---------- */
+.photo-actions { display: flex; gap: 8px; margin: 10px 0 14px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: 14px; }
+.pill:active { background: var(--surface); }
+.seg.tiers { display: flex; margin: 16px 0 4px; }
+.seg.tiers button { border-radius: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; height: auto; padding: 8px 6px; }
+.seg.tiers button span { font-size: 12px; opacity: .7; }
+.rate { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rate-row { display: flex; gap: 8px; margin-top: 10px; }
+.rate-row.wrap { flex-wrap: wrap; gap: 6px; }
+.chip.small-chip { height: 30px; font-size: 13px; padding: 0 11px; }

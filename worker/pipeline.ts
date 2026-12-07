@@ -95,7 +95,8 @@ export async function fill(env: Env, user: UserRow, targets: Target[]): Promise<
     const look = LOOK_BY_ID.get(r.look_id);
     if (look && !r.action) open.push(look);
   }
-  const recentCats = results.slice(0, 3).flatMap((r) => LOOK_BY_ID.get(r.look_id)?.categories || []);
+  const recent: Look[] = results.filter((r) => !r.look_id.startsWith('_')).slice(0, 6)
+    .map((r) => LOOK_BY_ID.get(r.look_id)).filter((l): l is Look => !!l);
   const rows: { look: string; scene: string }[] = [];
   const exhausted: boolean[] = [];
   for (const t of targets) {
@@ -103,13 +104,13 @@ export async function fill(env: Env, user: UserRow, targets: Target[]): Promise<
     let dead = false;
     while (have < t.want && budget > 0) {
       const exclude = new Set(open.map((l) => l.id));
-      const look = pickLook({ looks: LOOKS, weights, shopFor, filters: t.filters, shown, recentCats, exclude });
+      const look = pickLook({ looks: LOOKS, weights, shopFor, filters: t.filters, shown, recent, exclude });
       if (!look) { dead = true; break; }
       const n = shown.get(look.id) || 0;
       rows.push({ look: look.id, scene: look.scenes[(n + Math.floor(Math.random() * look.scenes.length)) % look.scenes.length] });
       shown.set(look.id, n + 1);
       open.push(look);
-      recentCats.unshift(...look.categories);
+      recent.unshift(look);
       have++;
       budget--;
     }
@@ -163,8 +164,8 @@ export async function processJob(env: Env, job: GenJob): Promise<'done' | 'skip'
   const imageId = rid(18);
   await env.IMAGES.put(imageId, small.bytes, { metadata: { mime: small.mime, user: user.id }, expirationTtl: GEN_TTL });
   const [upd] = await env.DB.batch([
-    env.DB.prepare('UPDATE cards SET image_id = ?, model = ?, cost = ?, ms = ? WHERE id = ? AND image_id IS NULL')
-      .bind(imageId, gen.model, gen.cost, gen.ms, card.id),
+    env.DB.prepare('UPDATE cards SET image_id = ?, model = ?, cost = ?, ms = ?, prompt = ? WHERE id = ? AND image_id IS NULL')
+      .bind(imageId, gen.model, gen.cost, gen.ms, prompt, card.id),
     env.DB.prepare('INSERT INTO usage (day, user_id, gens, cost) VALUES (?, ?, 1, ?) ON CONFLICT(day, user_id) DO UPDATE SET gens = gens + 1, cost = cost + excluded.cost')
       .bind(today(), user.id, gen.cost || 0),
   ]);

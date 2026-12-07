@@ -5,6 +5,7 @@ import { api, ApiError, type Card, type Me, type Profile } from './api';
 import { Gate, Onboarding, ProfileFields } from './onboarding';
 import { CATS, Feed, SEASONS } from './feed';
 import { IsThisYou } from './preview';
+import { LookSheet } from './sheet';
 import { IconArrow, IconHeart, IconStack, IconUser, IconX } from './icons';
 
 type Stage = 'loading' | 'gate' | 'onboard' | 'preview' | 'app' | 'error';
@@ -71,7 +72,7 @@ function App() {
       )}
       <div class="view">
         <div style={{ display: tab === 'discover' ? 'contents' : 'none' }}>
-          <Feed filters={filters} firstRun={firstRun} onClearFilters={() => setFilters([])}
+          <Feed filters={filters} firstRun={firstRun} budget={me?.profile.budget || 'mid'} onClearFilters={() => setFilters([])}
             onOpen={(card, fromFeed, act) => { setFirstRun(false); setSheet({ card, fromFeed, act }); }} />
         </div>
         {tab === 'saved' && <Saved version={savedVersion} onOpen={(card) => setSheet({ card, fromFeed: false })} onDiscover={() => setTab('discover')} />}
@@ -86,60 +87,12 @@ function App() {
         <button class={`tab ${tab === 'you' ? 'on' : ''}`} onClick={() => setTab('you')}><IconUser />You</button>
       </nav>
       {sheet && (
-        <LookSheet card={sheet.card} fromFeed={sheet.fromFeed} onClose={() => setSheet(null)}
+        <LookSheet card={sheet.card} fromFeed={sheet.fromFeed} budget={me?.profile.budget || 'mid'} onToast={setToast} onClose={() => setSheet(null)}
           onAct={(a) => { const act = sheet.act; setSheet(null); setTimeout(() => act?.(a), 180); }}
           onRemove={async () => { await api.unsave(sheet.card.id); setSheet(null); setSavedVersion((v) => v + 1); setToast('Removed'); }} />
       )}
       {toast && <div class="toast">{toast}</div>}
     </div>
-  );
-}
-
-const KIND_LABEL: Record<string, string> = {
-  top: 'Top', bottom: 'Bottoms', outerwear: 'Outerwear', suit: 'Suit', dress: 'Dress', shoes: 'Shoes',
-  hat: 'Hat', eyewear: 'Eyewear', accessory: 'Accessory', bag: 'Bag',
-};
-
-function LookSheet({ card, fromFeed, onClose, onAct, onRemove }: {
-  card: Card; fromFeed: boolean; onClose: () => void; onAct: (a: 'like' | 'nope') => void; onRemove: () => void;
-}) {
-  return (
-    <>
-      <div class="sheet-bg" onClick={onClose} />
-      <div class="sheet" role="dialog">
-        <div class="grab" />
-        {card.image && <img class="hero" src={card.image} alt={card.look.title} />}
-        <h3>{card.look.title}</h3>
-        {card.look.inspo && <div class="muted small" style={{ marginTop: 4 }}>{card.look.inspo}</div>}
-        <div class="faint small" style={{ marginTop: 6 }}>
-          {[...card.look.categories, ...card.look.seasons].map((t) => t.replace('-', ' ')).join(' · ')}
-        </div>
-        <div style={{ marginTop: 10 }}>
-          {card.look.items.map((it) => (
-            <a class="item" href={it.url} target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="k">{KIND_LABEL[it.kind] || it.kind}</div>
-                <div class="n">{it.name}</div>
-                <div class="b">{it.brand}</div>
-              </div>
-              <div class="p">${Math.round(it.price)}<IconArrow /></div>
-            </a>
-          ))}
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '16px 0 18px' }}>
-          <span class="muted">Whole look</span><span>${card.look.total}</span>
-        </div>
-        {fromFeed ? (
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button class="btn btn-ghost" onClick={() => onAct('nope')}><IconX size={20} />Pass</button>
-            <button class="btn btn-primary" onClick={() => onAct('like')}><IconHeart size={20} />Save look</button>
-          </div>
-        ) : (
-          <button class="btn btn-ghost" onClick={onRemove}>Remove from saved</button>
-        )}
-        <p class="faint small" style={{ textAlign: 'center', marginTop: 14 }}>AI-generated preview. Fit and color may differ slightly from the real pieces.</p>
-      </div>
-    </>
   );
 }
 
@@ -176,9 +129,10 @@ function You({ me, onChange, onRedo, onPreview, onGone, onToast }: {
   useEffect(() => { api.preview().then(setPv).catch(() => {}); }, [me.profile]);
   const dirty = JSON.stringify(p) !== JSON.stringify(me.profile);
   const save = async () => {
+    const looksChanged = (['height_cm', 'build', 'description', 'glasses'] as const).some((k) => p[k] !== me.profile[k]);
     const r = await api.saveProfile(p);
     onChange(r.profile);
-    onToast('Updated. Redrawing you…');
+    onToast(looksChanged ? 'Updated. Redrawing you…' : 'Updated');
   };
   return (
     <div class="scroll">

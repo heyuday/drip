@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
-import { api, ApiError, type Card } from './api';
+import { api, ApiError, type Card, type Tier } from './api';
 import { IconBag, IconHeart, IconX } from './icons';
 
 export const CATS: [string, string][] = [
@@ -29,8 +29,9 @@ const WAIT_LINES = ['Pulling your next look', 'Steaming the shirt', 'Finding the
 
 // Looks are made in the background on the server (a starter pack per filter, topped
 // up as you swipe). The deck just asks for whatever is ready and polls while it's thin.
-export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
+export function Feed({ filters, onOpen, onClearFilters, firstRun, budget }: {
   filters: string[];
+  budget: Tier;
   onOpen: (c: Card, fromFeed: boolean, act?: (a: 'like' | 'nope') => void) => void;
   onClearFilters: () => void;
   firstRun: boolean;
@@ -39,7 +40,7 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
   const [pending, setPending] = useState(0);
   const [stop, setStop] = useState<string | null>(null);
   const [line, setLine] = useState(0);
-  const st = useRef({ cards: [] as Card[], loading: new Set<string>(), epoch: 0, busy: false, again: false });
+  const st = useRef({ cards: [] as Card[], loading: new Set<string>(), epoch: 0, busy: false, again: false, swipes: [] as number[] });
   const filtersRef = useRef(filters);
   filtersRef.current = filters;
 
@@ -50,7 +51,12 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
     const epoch = s.epoch;
     try {
       const have = [...s.cards.map((c) => c.id), ...s.loading];
-      const r = await api.feed(filtersRef.current, have, true);
+      // Swipe pace (median gap between the last few swipes) lets the server keep
+      // enough looks cooking that a fast swiper never catches up with it.
+      const t = s.swipes.slice(-6);
+      const gaps = t.slice(1).map((x, i) => (x - t[i]) / 1000).sort((a, b) => a - b);
+      const pace = gaps.length >= 2 ? gaps[Math.floor(gaps.length / 2)] : undefined;
+      const r = await api.feed(filtersRef.current, have, pace);
       if (epoch !== s.epoch) return;
       setPending(r.pending);
       setStop(r.cards.length || s.cards.length ? null : r.error || null);
@@ -100,6 +106,8 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
     const s = st.current;
     s.cards = s.cards.filter((c) => c.id !== card.id);
     setCards([...s.cards]);
+    s.swipes.push(Date.now());
+    if (s.swipes.length > 10) s.swipes.shift();
     if (navigator.vibrate) navigator.vibrate(action === 'like' ? 12 : 6);
     api.swipe(card.id, action).catch(() => {}).finally(refresh);
   };
@@ -116,7 +124,7 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
       <div class="stack">
         {under && <CardView key={under.id} card={under} under />}
         {top && (
-          <CardView key={top.id} card={top} handle={deckRef}
+          <CardView key={top.id} card={top} handle={deckRef} budget={budget}
             onDecide={(a) => decide(top, a)}
             onTap={() => onOpen(top, true, (a) => deckRef.current?.fling(a === 'like' ? 1 : -1))} />
         )}
@@ -146,8 +154,9 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
   );
 }
 
-function CardView({ card, under, onDecide, onTap, handle }: {
+function CardView({ card, under, onDecide, onTap, handle, budget = 'mid' }: {
   card: Card;
+  budget?: Tier;
   under?: boolean;
   onDecide?: (a: 'like' | 'nope') => void;
   onTap?: () => void;
@@ -220,7 +229,7 @@ function CardView({ card, under, onDecide, onTap, handle }: {
       <div class="meta">
         <div>
           <div class="title">{card.look.title}</div>
-          <div class="inspo">{card.look.inspo || `${card.look.items.length} piece${card.look.items.length === 1 ? '' : 's'} · $${card.look.total}`}</div>
+          <div class="inspo">{card.look.inspo || `${card.look.tiers[budget].items.length} piece${card.look.tiers[budget].items.length === 1 ? '' : 's'} · $${card.look.tiers[budget].total}`}</div>
         </div>
         <button class="shop" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); onTap?.(); }}>Shop</button>
       </div>

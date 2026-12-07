@@ -1,10 +1,14 @@
-export interface Item { kind: string; name: string; brand: string; price: number; url: string }
+export interface Item { kind: string; name: string; brand: string; price: number; store: string; url: string }
+export type Tier = 'budget' | 'mid' | 'premium';
 export interface Card {
   id: string;
   image: string | null;
   action: string | null;
   scene: string;
-  look: { id: string; title: string; inspo?: string; gender: string; categories: string[]; seasons: string[]; items: Item[]; total: number };
+  look: {
+    id: string; title: string; inspo?: string; gender: string; categories: string[]; seasons: string[];
+    tiers: Record<Tier, { items: Item[]; total: number }>;
+  };
 }
 export interface Profile {
   shop_for?: 'men' | 'women' | 'both';
@@ -15,6 +19,7 @@ export interface Profile {
   analyzed?: boolean;
   notes?: string;
   confirmed?: boolean;
+  budget?: Tier;
 }
 export interface Preview { face: string | null; body: string | null; notes: string; confirmed: boolean }
 export interface FeedResp { cards: Card[]; pending: number; error?: string }
@@ -45,7 +50,8 @@ export const api = {
   },
   saveProfile: (p: Partial<Profile>) =>
     call<{ profile: Profile }>('/api/profile', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) }),
-  feed: (filters: string[], have: string[], top_up = true) => post<FeedResp>('/api/feed', { filters, have, top_up }),
+  feed: (filters: string[], have: string[], pace?: number) => post<FeedResp>('/api/feed', { filters, have, top_up: true, pace }),
+  rate: (card_id: string, verdict: 'real' | 'off', reasons: string[] = []) => post('/api/rate', { card_id, verdict, reasons }),
   preview: () => call<Preview>('/api/preview'),
   feedback: (notes: string) => post<{ profile: Profile }>('/api/feedback', { notes }),
   confirm: () => post<{ profile: Profile; queued: number }>('/api/confirm'),
