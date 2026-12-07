@@ -2,7 +2,7 @@
 
 ## Morning checklist (about 3 minutes)
 
-**Live (private) link:** https://drape.kilroyhere.workers.dev, invite code: ask the owner (set with `npx wrangler secret put INVITE_CODE`)
+**Status: offline.** The `workers.dev` URL is switched off and the generation queue is paused. To turn it back on: set `"workers_dev": true` in `wrangler.jsonc`, run `npm run deploy`, then `npx wrangler queues resume-delivery drape-gen`. Set an invite code with `npx wrangler secret put INVITE_CODE`.
 
 Deployed and working end to end: `OPENROUTER_API_KEY` is set as a Worker secret. When you rotate the key, update it with `npx wrangler secret put OPENROUTER_API_KEY` (or in the dashboard: Workers & Pages → drape → Settings → Variables and Secrets). To use Runpod instead, add `RUNPOD_API_KEY` and set `PROVIDER=runpod`; that path is wired up but untested.
 
