@@ -130,6 +130,9 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
 
   const top = cards[0];
   const under = cards[1];
+  const everShown = useRef(false);
+  if (top) everShown.current = true;
+  const firstWait = firstRun && !everShown.current;
   const deckRef = useRef<{ fling: (dir: 1 | -1) => void } | null>(null);
 
   return (
@@ -143,8 +146,8 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
         )}
         {!top && !stop && (
           <div class="placeholder">
-            <div class="serif">{firstRun ? 'Dressing you for the first time' : WAIT_LINES[line]}…</div>
-            <div class="small muted">{firstRun ? 'Your first look takes about 15 seconds. The rest are ready ahead of you.' : 'A few seconds.'}</div>
+            <div class="serif">{firstWait ? 'Dressing you for the first time' : WAIT_LINES[line]}…</div>
+            <div class="small muted">{firstWait ? 'Your first look takes about 15 seconds. The rest are ready ahead of you.' : 'About 10 seconds.'}</div>
             <div class="bar"><i style={{ width: '100%', animation: 'grow 14s cubic-bezier(.1,.6,.3,1) both' }} /></div>
           </div>
         )}
