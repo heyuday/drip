@@ -4,9 +4,10 @@ import './styles.css';
 import { api, ApiError, type Card, type Me, type Profile } from './api';
 import { Gate, Onboarding, ProfileFields } from './onboarding';
 import { CATS, Feed, SEASONS } from './feed';
+import { IsThisYou } from './preview';
 import { IconArrow, IconHeart, IconStack, IconUser, IconX } from './icons';
 
-type Stage = 'loading' | 'gate' | 'onboard' | 'app' | 'error';
+type Stage = 'loading' | 'gate' | 'onboard' | 'preview' | 'app' | 'error';
 type Tab = 'discover' | 'saved' | 'you';
 
 function App() {
@@ -23,7 +24,7 @@ function App() {
     try {
       const m = await api.me();
       setMe(m);
-      setStage(m.refs.length ? 'app' : 'onboard');
+      setStage(!m.refs.length ? 'onboard' : m.profile.confirmed ? 'app' : 'preview');
     } catch (e) {
       setStage(e instanceof ApiError && e.status === 401 ? 'gate' : 'error');
     }
@@ -43,6 +44,13 @@ function App() {
     <Onboarding initialProfile={me?.profile}
       onCancel={me?.refs.length ? () => setStage('app') : undefined}
       onDone={async () => { await load(); setFirstRun(true); setTab('discover'); setStage('app'); }} />
+  );
+
+  if (stage === 'preview') return (
+    <IsThisYou yesLabel={me?.profile.confirmed ? 'Looks right' : 'Yes, that’s me'}
+      onBack={me?.profile.confirmed ? () => setStage('app') : undefined}
+      onYes={async () => { const first = !me?.profile.confirmed; await load(); if (first) setFirstRun(true); setStage('app'); }}
+      onMorePhotos={() => setStage('onboard')} />
   );
 
   const toggleFilter = (k: string) => setFilters((f) => (f.includes(k) ? f.filter((x) => x !== k) : [...f, k]));
@@ -69,7 +77,7 @@ function App() {
         {tab === 'saved' && <Saved version={savedVersion} onOpen={(card) => setSheet({ card, fromFeed: false })} onDiscover={() => setTab('discover')} />}
         {tab === 'you' && me && (
           <You me={me} onChange={(p) => setMe({ ...me, profile: p })} onToast={setToast}
-            onRedo={() => setStage('onboard')} onGone={() => { setStage('loading'); load(); }} />
+            onRedo={() => setStage('onboard')} onPreview={() => setStage('preview')} onGone={() => { setStage('loading'); load(); }} />
         )}
       </div>
       <nav class="tabbar">
@@ -160,15 +168,17 @@ function Saved({ version, onOpen, onDiscover }: { version: number; onOpen: (c: C
   );
 }
 
-function You({ me, onChange, onRedo, onGone, onToast }: {
-  me: Me; onChange: (p: Profile) => void; onRedo: () => void; onGone: () => void; onToast: (s: string) => void;
+function You({ me, onChange, onRedo, onPreview, onGone, onToast }: {
+  me: Me; onChange: (p: Profile) => void; onRedo: () => void; onPreview: () => void; onGone: () => void; onToast: (s: string) => void;
 }) {
   const [p, setP] = useState<Profile>(me.profile);
+  const [pv, setPv] = useState<{ face: string | null; body: string | null } | null>(null);
+  useEffect(() => { api.preview().then(setPv).catch(() => {}); }, [me.profile]);
   const dirty = JSON.stringify(p) !== JSON.stringify(me.profile);
   const save = async () => {
     const r = await api.saveProfile(p);
     onChange(r.profile);
-    onToast('Updated. New looks will use this');
+    onToast('Updated. Redrawing you…');
   };
   return (
     <div class="scroll">
@@ -177,6 +187,11 @@ function You({ me, onChange, onRedo, onGone, onToast }: {
         <p class="muted small">These photos teach us what you look like.</p>
         <div class="refs-row">{me.refs.map((r) => <img src={r} alt="" />)}</div>
         <button class="row-btn" onClick={onRedo}>Change my photos <IconArrow /></button>
+        <div class="you-pv" onClick={onPreview}>
+          {pv?.face ? <img src={pv.face} alt="" /> : <div class="pv-shot" style={{ flex: 'none', width: 96, height: 128 }} />}
+          {pv?.body ? <img src={pv.body} alt="" /> : <div class="pv-shot" style={{ flex: 'none', width: 96, height: 128 }} />}
+        </div>
+        <button class="row-btn" onClick={onPreview}>How we see you{me.profile.notes ? ' · with your notes' : ''} <IconArrow /></button>
         <ProfileFields profile={p} onChange={setP} />
         {dirty && <button class="btn btn-primary" onClick={save} style={{ marginBottom: 10 }}>Save changes</button>}
         <div style={{ height: 10 }} />

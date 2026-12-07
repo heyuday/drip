@@ -9,9 +9,6 @@ export const CATS: [string, string][] = [
 ];
 export const SEASONS: [string, string][] = [['summer', 'Summer'], ['winter', 'Winter'], ['spring', 'Spring'], ['fall', 'Fall']];
 
-const TARGET = 3;     // cards ready or cooking ahead of the user
-const PARALLEL = 2;   // concurrent generations
-
 function matches(c: Card, filters: string[]) {
   const cats = filters.filter((f) => CATS.some(([k]) => k === f));
   const seas = filters.filter((f) => SEASONS.some(([k]) => k === f));
@@ -28,12 +25,10 @@ function preload(src: string): Promise<void> {
   });
 }
 
-// Generations started during onboarding (while the user reviews their profile),
-// so the first card is ready the moment the feed opens.
-export const prewarm: Promise<{ card: Card }>[] = [];
-
 const WAIT_LINES = ['Pulling your next look', 'Steaming the shirt', 'Finding the right light', 'Checking the fit'];
 
+// Looks are made in the background on the server (a starter pack per filter, topped
+// up as you swipe). The deck just asks for whatever is ready and polls while it's thin.
 export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
   filters: string[];
   onOpen: (c: Card, fromFeed: boolean, act?: (a: 'like' | 'nope') => void) => void;
@@ -44,74 +39,56 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
   const [pending, setPending] = useState(0);
   const [stop, setStop] = useState<string | null>(null);
   const [line, setLine] = useState(0);
-  const st = useRef({ cards: [] as Card[], pending: 0, epoch: 0, stopped: false, fails: 0, restored: false });
+  const st = useRef({ cards: [] as Card[], loading: new Set<string>(), epoch: 0, busy: false, again: false });
   const filtersRef = useRef(filters);
   filtersRef.current = filters;
 
-  const sync = () => { setCards([...st.current.cards]); setPending(st.current.pending); };
-
-  const fill = useCallback(() => {
+  const refresh = useCallback(async () => {
     const s = st.current;
-    while (!s.stopped && s.pending < PARALLEL && s.cards.length + s.pending < TARGET) {
-      s.pending++;
-      const epoch = s.epoch;
-      const exclude = s.cards.map((c) => c.look.id);
-      api.next(filtersRef.current, exclude)
-        .then(async ({ card }) => {
-          if (card.image) await preload(card.image);
-          if (epoch !== s.epoch) return;
-          s.fails = 0;
-          s.cards.push(card);
-        })
-        .catch((e: ApiError) => {
-          if (epoch !== s.epoch) return;
-          if (e.status === 502 && s.fails < 3) { s.fails++; return; }
-          if (e.status === 401) { location.reload(); return; }
-          s.stopped = true;
-          setStop(e.message || 'Something went wrong.');
-        })
-        .finally(() => {
-          if (epoch === s.epoch) { s.pending--; sync(); fill(); }
+    if (s.busy) { s.again = true; return; }
+    s.busy = true;
+    const epoch = s.epoch;
+    try {
+      const have = [...s.cards.map((c) => c.id), ...s.loading];
+      const r = await api.feed(filtersRef.current, have, true);
+      if (epoch !== s.epoch) return;
+      setPending(r.pending);
+      setStop(r.cards.length || s.cards.length ? null : r.error || null);
+      for (const c of r.cards) {
+        if (s.loading.has(c.id) || s.cards.some((x) => x.id === c.id)) continue;
+        s.loading.add(c.id);
+        (c.image ? preload(c.image) : Promise.resolve()).then(() => {
+          s.loading.delete(c.id);
+          if (epoch !== s.epoch || s.cards.some((x) => x.id === c.id)) return;
+          s.cards.push(c);
+          setCards([...s.cards]);
         });
+      }
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) location.reload();
+    } finally {
+      s.busy = false;
+      if (s.again) { s.again = false; refresh(); }
     }
-    sync();
   }, []);
 
-  // restore unseen cards once, then keep the buffer full
   useEffect(() => {
     const s = st.current;
     s.epoch++;
-    s.stopped = false;
-    s.pending = 0;
-    s.fails = 0;
-    setStop(null);
+    s.loading.clear();
+    s.busy = false;
     s.cards = s.cards.filter((c) => matches(c, filters));
-    if (!s.restored && prewarm.length) {
-      s.restored = true;
-      const epoch = s.epoch;
-      const jobs = prewarm.splice(0);
-      s.pending += jobs.length;
-      for (const j of jobs) {
-        j.then(async ({ card }) => {
-          if (card.image) await preload(card.image);
-          if (epoch === s.epoch && matches(card, filtersRef.current)) s.cards.push(card);
-        }).catch(() => {}).finally(() => { if (epoch === s.epoch) { s.pending--; sync(); fill(); } });
-      }
-      fill();
-    } else if (!s.restored) {
-      s.restored = true;
-      const epoch = s.epoch;
-      api.queue().then(async ({ cards }) => {
-        const fresh = cards.filter((c) => matches(c, filtersRef.current) && !s.cards.some((x) => x.id === c.id));
-        await Promise.all(fresh.slice(0, 3).map((c) => c.image && preload(c.image)));
-        if (epoch === s.epoch) s.cards.unshift(...fresh);
-        fill();
-      }).catch(() => fill());
-    } else {
-      fill();
-    }
-    sync();
+    setCards([...s.cards]);
+    setStop(null);
+    refresh();
   }, [filters.join(',')]);
+
+  // poll while the deck is thin
+  useEffect(() => {
+    if (cards.length >= 3 || stop) return;
+    const t = setInterval(refresh, 3000);
+    return () => clearInterval(t);
+  }, [cards.length >= 3, !!stop]);
 
   useEffect(() => {
     if (cards.length) return;
@@ -122,10 +99,9 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
   const decide = (card: Card, action: 'like' | 'nope') => {
     const s = st.current;
     s.cards = s.cards.filter((c) => c.id !== card.id);
-    sync();
-    api.swipe(card.id, action).catch(() => {});
+    setCards([...s.cards]);
     if (navigator.vibrate) navigator.vibrate(action === 'like' ? 12 : 6);
-    fill();
+    api.swipe(card.id, action).catch(() => {}).finally(refresh);
   };
 
   const top = cards[0];
@@ -147,15 +123,17 @@ export function Feed({ filters, onOpen, onClearFilters, firstRun }: {
         {!top && !stop && (
           <div class="placeholder">
             <div class="serif">{firstWait ? 'Dressing you for the first time' : WAIT_LINES[line]}…</div>
-            <div class="small muted">{firstWait ? 'Your first look takes about 15 seconds. The rest are ready ahead of you.' : 'About 10 seconds.'}</div>
-            <div class="bar"><i style={{ width: '100%', animation: 'grow 14s cubic-bezier(.1,.6,.3,1) both' }} /></div>
+            <div class="small muted">{firstWait
+              ? 'Your first looks take about 30 seconds. After that they’re made ahead of you, for every filter.'
+              : pending ? 'Almost ready.' : 'About 30 seconds.'}</div>
+            <div class="bar"><i style={{ width: '100%', animation: 'grow 30s cubic-bezier(.1,.6,.3,1) both' }} /></div>
           </div>
         )}
         {!top && stop && (
           <div class="empty">
             <div class="serif">{stop}</div>
             {filters.length > 0 && <button class="btn btn-ghost" style={{ width: 'auto', padding: '0 22px', height: 44 }} onClick={onClearFilters}>Clear filters</button>}
-            {!filters.length && <button class="btn btn-ghost" style={{ width: 'auto', padding: '0 22px', height: 44 }} onClick={() => { st.current.stopped = false; setStop(null); fill(); }}>Try again</button>}
+            {!filters.length && <button class="btn btn-ghost" style={{ width: 'auto', padding: '0 22px', height: 44 }} onClick={() => { setStop(null); refresh(); }}>Try again</button>}
           </div>
         )}
       </div>

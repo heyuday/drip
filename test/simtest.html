@@ -1,0 +1,16 @@
+<!doctype html><html><body><pre id=o>running</pre><script type="module">
+import { scanPhotos, cos } from '/src/faces.ts';
+const load = async (p) => new File([await (await fetch(p)).blob()], p.split('/').pop(), {type:'image/jpeg'});
+const refsA = await Promise.all(['A2','A1k','A1q'].map(n => load('/test/fixtures/'+n+'.jpg')));
+const refsB = [await load('/test/fixtures/B1.jpg')];
+const names = await (await fetch('/test/fixtures/r2/list.json')).json();
+const gens = await Promise.all(names.map(n => load('/test/fixtures/r2/'+n)));
+const all = [...refsA, ...refsB, ...gens];
+const { photos, faces } = await scanPhotos(all, () => {});
+const embOf = (i) => { const f = faces.filter(f => f.photo === i).sort((a,b)=>b.box[2]-a.box[2])[0]; return f && f.emb; };
+const mean = (es) => { const m = new Float32Array(es[0].length); es.forEach(e => e.forEach((v,k)=>m[k]+=v)); let n=Math.hypot(...m); return m.map(v=>v/n); };
+const A = mean([0,1,2].map(embOf).filter(Boolean)), B = embOf(3);
+const out = {};
+gens.forEach((g, k) => { const e = embOf(4+k); out[g.name] = e ? +cos(g.name.startsWith('M_') ? A : B, e).toFixed(3) : null; });
+window.__done = out; document.getElementById('o').textContent = JSON.stringify(out, null, 1);
+</script></body></html>

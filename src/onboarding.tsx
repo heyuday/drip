@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { api, type Profile } from './api';
-import { prewarm } from './feed';
+import { IsThisYou } from './preview';
 import { IconBack, IconLock } from './icons';
 import type { Cluster, Face, Photo } from './faces';
 
-type Step = 'welcome' | 'scan' | 'who' | 'pick' | 'upload' | 'about';
+type Step = 'welcome' | 'scan' | 'who' | 'pick' | 'upload' | 'about' | 'preview';
 const MAX_PICK = 6;
 const MAX_SCAN = 300;
 
@@ -118,11 +118,7 @@ export function Onboarding({ initialProfile, onDone, onCancel }: {
       for (const i of ordered) blobs.push(await m.prepareUpload(photos[i], faceFor(i)));
       const res = await api.uploadRefs(blobs);
       setProfile(res.profile);
-      // Start dressing them while they review the profile screen.
-      if (res.profile.analyzed) {
-        prewarm.push(api.next([], []));
-        setTimeout(() => prewarm.push(api.next([], [])), 900);
-      }
+      // The server has already started drawing the preview and the first looks.
       setStep('about');
     } catch (e: any) {
       setErr(e.message || 'Upload failed');
@@ -240,10 +236,17 @@ export function Onboarding({ initialProfile, onDone, onCancel }: {
     );
   }
 
+  if (step === 'preview') {
+    return (
+      <IsThisYou onYes={() => onDone(profile)} onBack={() => setStep('about')}
+        onMorePhotos={() => setStep(photos.length ? 'pick' : 'welcome')} />
+    );
+  }
+
   // about
   return (
     <AboutYou profile={profile} onChange={setProfile}
-      cta="Show me" onSubmit={async (p) => { const r = await api.saveProfile(p); onDone(r.profile); }}
+      cta="Continue" onSubmit={async (p) => { const r = await api.saveProfile(p); setProfile(r.profile); setStep('preview'); }}
       refs={picked.map((i) => photos[i].thumb)} />
   );
 }

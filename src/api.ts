@@ -13,7 +13,11 @@ export interface Profile {
   description?: string;
   glasses?: 'never' | 'sometimes' | 'always';
   analyzed?: boolean;
+  notes?: string;
+  confirmed?: boolean;
 }
+export interface Preview { face: string | null; body: string | null; notes: string; confirmed: boolean }
+export interface FeedResp { cards: Card[]; pending: number; error?: string }
 export interface Me { usage: { gens: number; cost: number }; profile: Profile; refs: string[]; liked: number; seen: number; provider: string | null }
 
 export class ApiError extends Error {
@@ -41,8 +45,10 @@ export const api = {
   },
   saveProfile: (p: Partial<Profile>) =>
     call<{ profile: Profile }>('/api/profile', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) }),
-  queue: () => call<{ cards: Card[] }>('/api/queue'),
-  next: (filters: string[], exclude: string[]) => post<{ card: Card }>('/api/next', { filters, exclude }),
+  feed: (filters: string[], have: string[], top_up = true) => post<FeedResp>('/api/feed', { filters, have, top_up }),
+  preview: () => call<Preview>('/api/preview'),
+  feedback: (notes: string) => post<{ profile: Profile }>('/api/feedback', { notes }),
+  confirm: () => post<{ profile: Profile; queued: number }>('/api/confirm'),
   swipe: (card_id: string, action: 'like' | 'nope') => post('/api/swipe', { card_id, action }),
   saved: () => call<{ cards: Card[] }>('/api/saved'),
   unsave: (card_id: string) => post('/api/unsave', { card_id }),

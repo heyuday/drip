@@ -13,11 +13,17 @@
     { "binding": "STATIC", "id": "62821ef2ae2247e7892bc026b6ff8824" }
   ],
   "vars": {
-    "IMAGE_MODEL": "black-forest-labs/flux-3-image-klein",
+    "IMAGE_MODEL": "bytedance-seed/seedream-4.5",
     "VISION_MODEL": "google/gemini-3.5-flash-lite",
     "RUNPOD_ENDPOINT": "qwen-image-edit-2511",
     "DAILY_USER_LIMIT": "80",
-    "DAILY_GLOBAL_LIMIT": "600"
+    "DAILY_GLOBAL_LIMIT": "600",
+    "PUBLIC_ORIGIN": "https://drape.kilroyhere.workers.dev"
+  },
+  "images": { "binding": "IMG" },
+  "queues": {
+    "producers": [{ "binding": "GEN_QUEUE", "queue": "drape-gen" }],
+    "consumers": [{ "queue": "drape-gen", "max_batch_size": 6, "max_batch_timeout": 1, "max_retries": 3, "max_concurrency": 20 }]
   },
   "observability": { "enabled": true }
 }

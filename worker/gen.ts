@@ -5,12 +5,16 @@ import { b64ToBytes, bytesToB64 } from './util';
 export interface RefImage { id: string; mime: string; bytes: ArrayBuffer }
 export interface GenResult { bytes: ArrayBuffer; mime: string; cost: number | null; model: string; ms: number }
 
+// Mostly three-quarter shots: the face gets ~2x the pixels of a full-length shot,
+// which is what keeps likeness high. One in four is full length to show shoes.
 const FRAMINGS = [
-  'Full-length shot from head to shoes, taken from a few steps away at chest height. Relaxed natural stance, looking toward the camera.',
-  'Full-length shot, walking toward the camera mid-stride, head to shoes in frame, natural expression.',
-  'Full-length shot from head to shoes, weight on one leg, hands relaxed, glancing just off camera.',
-  'Full-length shot from head to shoes, leaning casually against something in the scene, easy half smile.',
+  'Three-quarter length shot from the top of the head to just below the knees, camera at chest height about two meters away, so the face is clearly visible and sharp. Relaxed natural stance, looking toward the camera.',
+  'Three-quarter length shot from the head to mid-thigh, walking toward the camera, face clearly visible and in focus, natural expression.',
+  'Full-length shot from head to shoes, taken from a few steps away at chest height, face still clearly visible. Relaxed natural stance, looking toward the camera.',
+  'Three-quarter length shot from the head to just below the knees, leaning casually against something in the scene, easy half smile, face sharp and clearly visible.',
 ];
+
+const STYLE = 'Style: an ordinary candid photo taken by a friend on a modern phone. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing. Not a fashion campaign, no studio lighting, no retouching, no text, no visible logos. Nobody else in focus.';
 
 function heightText(p: Profile): string {
   if (!p.height_cm) return '';
@@ -18,23 +22,41 @@ function heightText(p: Profile): string {
   return `about ${Math.floor(inches / 12)}'${inches % 12}" (${p.height_cm} cm) tall`;
 }
 
-export function buildPrompt(look: Look, scene: string, p: Profile, seed: number): string {
+function identity(p: Profile): string[] {
   const body = [heightText(p), p.build ? `with a ${p.build} build` : ''].filter(Boolean).join(' ');
   const who = p.description ? ` (${p.description})` : '';
-  const glasses = p.glasses === 'always' && !/sunglasses|glasses|frames/i.test(look.outfit_prompt)
-    ? ' They always wear their own glasses; keep them.' : '';
-  return [
+  const lines = [
     `The reference photos all show the same person${who}. Use them only to learn exactly what this person looks like.`,
-    `Create a brand-new, realistic photo of this exact person. Keep their face, facial structure, eyes, nose, mouth, skin tone, skin texture, hairline, hairstyle, facial hair, age and body proportions identical to the references${body ? `; they are ${body}` : ''}.${glasses}`,
+    `Create a brand-new, realistic photo of this exact person. Keep their face, facial structure, eyes, nose, mouth, skin tone, skin texture, hairline, hairstyle, facial hair, age and body proportions identical to the references${body ? `; they are ${body}` : ''}.`,
+  ];
+  if (p.notes) lines.push(`Corrections from the person themselves, follow these precisely: ${p.notes}`);
+  return lines;
+}
+
+export function buildPrompt(look: Look, scene: string, p: Profile, seed: number): string {
+  const glasses = p.glasses === 'always' && !/sunglasses|glasses|frames/i.test(look.outfit_prompt)
+    ? 'They always wear their own glasses; keep them.' : '';
+  return [
+    ...identity(p),
+    glasses,
     `They are wearing: ${look.outfit_prompt}`,
     `Setting: ${scene}.`,
     FRAMINGS[seed % FRAMINGS.length],
-    'Style: an ordinary candid photo taken by a friend on a modern phone. Natural light, true-to-life colors, real skin texture, natural fabric folds, slightly imperfect framing. Not a fashion campaign, no studio lighting, no retouching, no text, no visible logos. Nobody else in focus.',
-  ].join('\n');
+    STYLE,
+  ].filter(Boolean).join('\n');
+}
+
+// "Is this you?" check images: a clear portrait and a plain full-length shot.
+export function buildPreviewPrompt(kind: 'face' | 'body', p: Profile): string {
+  const glasses = p.glasses === 'always' ? ' Wearing their usual glasses.' : '';
+  const shot = kind === 'face'
+    ? `A clear, natural close-up portrait from the chest up, facing the camera straight on with a relaxed slight smile, wearing a plain light grey crew-neck t-shirt.${glasses} Soft window daylight, plain off-white wall behind.`
+    : `A full-length photo from head to shoes, standing straight and relaxed, front view, arms at their sides, wearing a plain white crew-neck t-shirt, dark blue straight jeans and white sneakers.${glasses} Plain light wall and floor, even daylight, so their height and build are easy to read.`;
+  return [...identity(p), shot, 'Ordinary phone photo, true-to-life skin tone and texture, no retouching, no beautification, no text.'].join('\n');
 }
 
 async function openrouter(env: Env, prompt: string, refs: RefImage[]): Promise<GenResult> {
-  const model = env.IMAGE_MODEL || 'black-forest-labs/flux-3-image-klein';
+  const model = env.IMAGE_MODEL || 'bytedance-seed/seedream-4.5';
   const base = env.OPENROUTER_BASE || 'https://openrouter.ai';
   const t = Date.now();
   const res = await fetch(`${base}/api/v1/images`, {

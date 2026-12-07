@@ -1,7 +1,10 @@
 export interface Env {
   DB: D1Database;
   IMAGES: KVNamespace;
-  STATIC: KVNamespace;            // built frontend (dist/), keyed by path
+  STATIC: KVNamespace;           // built frontend (dist/), keyed by path
+  GEN_QUEUE: Queue<GenJob>;      // background image generation
+  IMG?: ImagesBinding;           // Cloudflare Images: resize outputs for phones
+  PUBLIC_ORIGIN?: string;        // e.g. https://drape.example.workers.dev (Runpod fetches refs from here)
   INVITE_CODE: string;
   OPENROUTER_API_KEY?: string;
   OPENROUTER_BASE?: string;      // local dev: point at scripts/relay.mjs
@@ -34,4 +37,8 @@ export interface Profile {
   description?: string;
   glasses?: 'never' | 'sometimes' | 'always';
   analyzed?: boolean;
+  notes?: string;               // the person's own corrections ("I'm darker", "fuller beard")
+  confirmed?: boolean;          // said "yes, that's me" to the preview
 }
+
+export interface GenJob { card: string }

@@ -1,17 +1,14 @@
-import looksData from '../catalog/looks.json';
-import type { Env, Look, Profile } from './types';
-import { json, rid, today, getCookie } from './util';
-import { buildPrompt, generateImage, analyzePerson, provider, type RefImage } from './gen';
-import { pickLook, learn, eligible, type Weights } from './recommend';
+import type { Env, GenJob, Profile } from './types';
+import { json, rid, getCookie } from './util';
+import { analyzePerson, provider, type RefImage } from './gen';
+import { learn, eligible, type Weights } from './recommend';
+import {
+  LOOKS, LOOK_BY_ID, MAX_REFS, PENDING_MS, PREVIEW, type UserRow,
+  matches, dropUnseen, budgetLeft, enqueuePreview, fill, starterTargets, processJob,
+} from './pipeline';
 
-const LOOKS = looksData as Look[];
-const LOOK_BY_ID = new Map(LOOKS.map((l) => [l.id, l]));
 const COOKIE = 'drape_sid';
-const MAX_REFS = 6;
 const MAX_REF_BYTES = 1_500_000;
-
-interface UserRow { id: string; profile: string; weights: string; refs: string }
-const GEN_TTL = 14 * 24 * 3600;
 
 function cardOut(c: any) {
   const look = LOOK_BY_ID.get(c.look_id);
@@ -33,22 +30,6 @@ async function getUser(env: Env, req: Request): Promise<UserRow | null> {
   const sid = getCookie(req, COOKIE);
   if (!sid) return null;
   return env.DB.prepare('SELECT id, profile, weights, refs FROM users WHERE id = ?').bind(sid).first<UserRow>();
-}
-
-async function loadRefs(env: Env, user: UserRow): Promise<RefImage[]> {
-  const ids: string[] = JSON.parse(user.refs || '[]');
-  const out: RefImage[] = [];
-  for (const id of ids.slice(0, MAX_REFS)) {
-    const r = await env.IMAGES.getWithMetadata<{ mime: string }>(id, 'arrayBuffer');
-    if (r.value) out.push({ id, mime: r.metadata?.mime || 'image/jpeg', bytes: r.value });
-  }
-  return out;
-}
-
-async function dropUnseen(env: Env, userId: string) {
-  const { results } = await env.DB.prepare('SELECT image_id FROM cards WHERE user_id = ? AND action IS NULL').bind(userId).all<any>();
-  await Promise.all(results.filter((r) => r.image_id).map((r) => env.IMAGES.delete(r.image_id)));
-  await env.DB.prepare('DELETE FROM cards WHERE user_id = ? AND action IS NULL').bind(userId).run();
 }
 
 async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
@@ -113,7 +94,14 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
     const next: Profile = { ...profile, ...(auto || {}), analyzed: !!auto };
     if (hint === 'men' || hint === 'women') next.shop_for = next.shop_for || hint;
     if (!next.shop_for) next.shop_for = 'both';
+    next.confirmed = false;
     await env.DB.prepare('UPDATE users SET profile = ? WHERE id = ?').bind(JSON.stringify(next), user.id).run();
+    // Start cooking right away: the "is this you?" preview, plus a first few looks.
+    if (provider(env)) {
+      const fresh = { ...user, refs: JSON.stringify(refs.map((r) => r.id)), profile: JSON.stringify(next) };
+      await enqueuePreview(env, user.id);
+      ctx.waitUntil(fill(env, fresh, [{ filters: [], want: 3 }]).then(() => {}));
+    }
     return json({ profile: next, refs: refs.map((r) => `/i/${r.id}`) });
   }
 
@@ -129,93 +117,82 @@ async function handleApi(req: Request, env: Env, url: URL, ctx: ExecutionContext
     // Cards rendered with the old body/profile are stale.
     if (next.height_cm !== profile.height_cm || next.build !== profile.build || next.description !== profile.description || next.glasses !== profile.glasses) {
       await dropUnseen(env, user.id);
+      if (provider(env)) {
+        const fresh = { ...user, profile: JSON.stringify(next) };
+        await enqueuePreview(env, user.id);
+        ctx.waitUntil(fill(env, fresh, next.confirmed ? starterTargets(next) : [{ filters: [], want: 3 }]).then(() => {}));
+      }
     }
     return json({ profile: next });
   }
 
-  if (path === '/api/queue' && req.method === 'GET') {
+  if (path === '/api/preview' && req.method === 'GET') {
     const { results } = await env.DB.prepare(
-      'SELECT * FROM cards WHERE user_id = ? AND action IS NULL AND image_id IS NOT NULL ORDER BY created_at LIMIT 10',
+      "SELECT look_id, image_id, created_at FROM cards WHERE user_id = ? AND look_id IN ('_face', '_body')",
     ).bind(user.id).all<any>();
-    return json({ cards: results.map(cardOut).filter(Boolean) });
+    const hasRefs = JSON.parse(user.refs || '[]').length > 0;
+    const alive = results.filter((r) => r.image_id || r.created_at > Date.now() - PENDING_MS);
+    if (hasRefs && alive.length < 2 && provider(env)) {
+      ctx.waitUntil(enqueuePreview(env, user.id));     // lost or never made: make it now
+    }
+    const img = (k: string) => {
+      const r = results.find((x) => x.look_id === k && x.image_id);
+      return r ? `/i/${r.image_id}` : null;
+    };
+    return json({ face: img(PREVIEW.face), body: img(PREVIEW.body), notes: profile.notes || '', confirmed: !!profile.confirmed });
   }
 
-  if (path === '/api/next' && req.method === 'POST') {
+  if (path === '/api/feedback' && req.method === 'POST') {
+    const body = await req.json<any>().catch(() => ({}));
+    if ((await budgetLeft(env, user.id)) < 2) return json({ error: 'That’s today’s limit. Come back tomorrow to redo it.' }, 429);
+    const next: Profile = { ...profile, confirmed: false, notes: String(body.notes || '').trim().slice(0, 400) || undefined };
+    await env.DB.prepare('UPDATE users SET profile = ? WHERE id = ?').bind(JSON.stringify(next), user.id).run();
+    await dropUnseen(env, user.id);
+    await enqueuePreview(env, user.id);
+    const fresh = { ...user, profile: JSON.stringify(next) };
+    ctx.waitUntil(fill(env, fresh, [{ filters: [], want: 3 }]).then(() => {}));
+    return json({ profile: next });
+  }
+
+  if (path === '/api/confirm' && req.method === 'POST') {
+    const next: Profile = { ...profile, confirmed: true };
+    await env.DB.prepare('UPDATE users SET profile = ? WHERE id = ?').bind(JSON.stringify(next), user.id).run();
+    // Starter pack: a few looks ready under every filter chip, so switching is instant.
+    const r = await fill(env, { ...user, profile: JSON.stringify(next) }, starterTargets(next));
+    return json({ profile: next, queued: r.queued });
+  }
+
+  if (path === '/api/feed' && req.method === 'POST') {
     const body = await req.json<any>().catch(() => ({}));
     const filters: string[] = Array.isArray(body.filters) ? body.filters.map(String).slice(0, 10) : [];
-    const exclude = new Set<string>(Array.isArray(body.exclude) ? body.exclude.map(String) : []);
-    if (!provider(env)) return json({ error: 'Image generation isn’t configured yet (missing API key).' }, 503);
+    const have = new Set<string>(Array.isArray(body.have) ? body.have.map(String) : []);
+    if (!provider(env)) return json({ cards: [], pending: 0, error: 'Image generation isn’t configured yet (missing API key).' });
+    if (!JSON.parse(user.refs || '[]').length) return json({ cards: [], pending: 0, error: 'Add your photos first.' });
 
-    const refs = await loadRefs(env, user);
-    if (!refs.length) return json({ error: 'Add your photos first.' }, 409);
-
-    // Spend guards
-    const day = today();
-    const userLimit = Number(env.DAILY_USER_LIMIT || 80);
-    const globalLimit = Number(env.DAILY_GLOBAL_LIMIT || 600);
-    const u = await env.DB.prepare('SELECT gens FROM usage WHERE day = ? AND user_id = ?').bind(day, user.id).first<any>();
-    if ((u?.gens || 0) >= userLimit) return json({ error: 'That’s today’s limit. Come back tomorrow for more looks.' }, 429);
-    const g = await env.DB.prepare('SELECT SUM(gens) AS n FROM usage WHERE day = ?').bind(day).first<any>();
-    if ((g?.n || 0) >= globalLimit) return json({ error: 'We’ve hit today’s generation budget. Back tomorrow.' }, 429);
-
-    const history = await env.DB.prepare(
-      'SELECT look_id, created_at FROM cards WHERE user_id = ? AND (image_id IS NOT NULL OR action IS NOT NULL OR created_at > ?) ORDER BY created_at DESC LIMIT 400',
-    ).bind(user.id, Date.now() - 180_000).all<any>();
-    const shown = new Map<string, number>();
-    for (const r of history.results) shown.set(r.look_id, (shown.get(r.look_id) || 0) + 1);
-    const recentCats = history.results.slice(0, 3).flatMap((r) => LOOK_BY_ID.get(r.look_id)?.categories || []);
-    const weights: Weights = JSON.parse(user.weights || '{}');
-    const shopFor = profile.shop_for || 'both';
-
-    // Pick + reserve. Parallel requests can race, so after reserving we check for a
-    // twin reservation of the same look; the lower id keeps it, the other re-picks.
-    let look: Look | null = null;
-    let cardId = '';
-    let scene = '';
-    for (let attempt = 0; attempt < 4; attempt++) {
-      look = pickLook({ looks: LOOKS, weights, shopFor, filters, shown, recentCats, exclude });
-      if (!look) break;
-      const n = shown.get(look.id) || 0;
-      scene = look.scenes[(n + Math.floor(Math.random() * look.scenes.length)) % look.scenes.length];
-      cardId = rid(12);
-      await env.DB.prepare('INSERT INTO cards (id, user_id, look_id, scene, created_at) VALUES (?, ?, ?, ?, ?)')
-        .bind(cardId, user.id, look.id, scene, Date.now()).run();
-      const first = await env.DB.prepare(
-        'SELECT id FROM cards WHERE user_id = ? AND look_id = ? AND action IS NULL AND created_at > ? ORDER BY id LIMIT 1',
-      ).bind(user.id, look.id, Date.now() - 180_000).first<any>();
-      if (!first || first.id === cardId || (shown.get(look.id) || 0) > 0) break;
-      await env.DB.prepare('DELETE FROM cards WHERE id = ?').bind(cardId).run();
-      exclude.add(look.id);
-      look = null;
+    let exhausted = false;
+    if (body.top_up) {
+      const r = await fill(env, user, [{ filters, want: 4 }]);
+      exhausted = r.exhausted[0];
     }
-    if (!look) {
-      const any = eligible({ looks: LOOKS, shopFor, filters }).length;
-      return json({ error: any ? 'You’ve seen everything in this filter for now.' : 'No looks match these filters.' }, 404);
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM cards WHERE user_id = ? AND action IS NULL AND substr(look_id, 1, 1) != '_' AND (image_id IS NOT NULL OR created_at > ?) ORDER BY created_at LIMIT 200",
+    ).bind(user.id, Date.now() - PENDING_MS).all<any>();
+    const mine = results.filter((c) => {
+      const look = LOOK_BY_ID.get(c.look_id);
+      return look && matches(look, filters);
+    });
+    const ready = mine.filter((c) => c.image_id && !have.has(c.id)).slice(0, 6).map(cardOut).filter(Boolean);
+    const pending = mine.filter((c) => !c.image_id).length;
+    let error: string | undefined;
+    if (!ready.length && !pending && !mine.some((c) => have.has(c.id))) {
+      if (exhausted) {
+        const any = eligible({ looks: LOOKS, shopFor: profile.shop_for || 'both', filters }).length;
+        error = any ? 'You’ve seen everything in this filter for now.' : 'No looks match these filters.';
+      } else if (body.top_up && (await budgetLeft(env, user.id)) <= 0) {
+        error = 'That’s today’s limit. Come back tomorrow for more looks.';
+      }
     }
-    const prompt = buildPrompt(look, scene, profile, Math.floor(Math.random() * 1000));
-
-    let gen;
-    try {
-      gen = await generateImage(env, prompt, refs, url.origin);
-    } catch (e) {
-      console.log('generation failed', look.id, String(e));
-      await env.DB.prepare('DELETE FROM cards WHERE id = ?').bind(cardId).run();
-      return json({ error: 'That one didn’t come out right. Trying another…', retry: true, detail: String(e).slice(0, 200) }, 502);
-    }
-    const imageId = rid(18);
-    await env.IMAGES.put(imageId, gen.bytes, { metadata: { mime: gen.mime, user: user.id }, expirationTtl: GEN_TTL });
-    const [upd] = await env.DB.batch([
-      env.DB.prepare('UPDATE cards SET image_id = ?, model = ?, cost = ?, ms = ? WHERE id = ?')
-        .bind(imageId, gen.model, gen.cost, gen.ms, cardId),
-      env.DB.prepare('INSERT INTO usage (day, user_id, gens, cost) VALUES (?, ?, 1, ?) ON CONFLICT(day, user_id) DO UPDATE SET gens = gens + 1, cost = cost + excluded.cost')
-        .bind(day, user.id, gen.cost || 0),
-    ]);
-    if (!upd.meta.changes) {
-      // The user changed their photos/profile while this was cooking: it's stale.
-      ctx.waitUntil(env.IMAGES.delete(imageId));
-      return json({ error: 'stale', retry: true }, 502);
-    }
-    return json({ card: cardOut({ id: cardId, look_id: look.id, scene, image_id: imageId, action: null }) });
+    return json({ cards: ready, pending, error });
   }
 
   if (path === '/api/swipe' && req.method === 'POST') {
@@ -325,4 +302,22 @@ export default {
       return json({ error: 'Something went wrong.' }, 500);
     }
   },
-} satisfies ExportedHandler<Env>;
+
+  // Background generation (see pipeline.ts). A batch's cards render in parallel:
+  // the queue only scales consumers up gradually, so one-at-a-time would serialize.
+  async queue(batch: MessageBatch<GenJob>, env: Env): Promise<void> {
+    await Promise.all(batch.messages.map(async (msg) => {
+      try {
+        await processJob(env, msg.body);
+        msg.ack();
+      } catch (e) {
+        console.log('gen failed', msg.body.card, `attempt ${msg.attempts}`, String(e).slice(0, 300));
+        if (msg.attempts < 3) msg.retry({ delaySeconds: 5 * msg.attempts });
+        else {
+          await env.DB.prepare('DELETE FROM cards WHERE id = ? AND image_id IS NULL').bind(msg.body.card).run();
+          msg.ack();
+        }
+      }
+    }));
+  },
+} satisfies ExportedHandler<Env, GenJob>;
