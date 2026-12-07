@@ -1,0 +1,17 @@
+<!doctype html><html><body><pre id=o>running</pre><script type="module">
+import { scanPhotos, clusterFaces, suggestPhotos, cos } from '/src/faces.ts';
+const names = await (await fetch('/test/fixtures/list.json')).json();
+const files = await Promise.all(names.map(async n => new File([await (await fetch('/test/fixtures/'+n)).blob()], n, {type:'image/jpeg'})));
+const t=performance.now();
+const {photos, faces, ok} = await scanPhotos(files, ()=>{});
+const cl = clusterFaces(faces, photos);
+const out = {ok, ms: Math.round(performance.now()-t), nfaces: faces.length,
+  perPhoto: photos.map(p=>[p.file.name, p.faces.length, p.faces.map(id=>faces.find(f=>f.id===id).box.map(v=>v.toFixed(2)).join(','))]),
+  clusters: cl.map(c=>({n:c.photos.length, photos:c.photos.map(i=>photos[i].file.name)})),
+  suggest: cl.length? suggestPhotos(cl[0]).map(i=>photos[i].file.name):[],
+};
+// pairwise sims between first-cluster faces and others
+if (cl.length) { const r=cl[0].rep; out.sims = faces.map(f=>[photos[f.photo].file.name, cos(r.emb,f.emb).toFixed(3)]); }
+document.getElementById('o').textContent = JSON.stringify(out,null,1);
+window.__done = out;
+</script></body></html>

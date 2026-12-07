@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "drape",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "drape", "database_id": "5b56ff89-3239-4bba-9159-927a23cffb9a" }
+  ],
+  "kv_namespaces": [
+    { "binding": "IMAGES", "id": "14faf1e6231a47479febd75b23085e96" },
+    { "binding": "STATIC", "id": "62821ef2ae2247e7892bc026b6ff8824" }
+  ],
+  "vars": {
+    "IMAGE_MODEL": "black-forest-labs/flux-3-image-klein",
+    "VISION_MODEL": "google/gemini-3.5-flash-lite",
+    "RUNPOD_ENDPOINT": "qwen-image-edit-2511",
+    "DAILY_USER_LIMIT": "80",
+    "DAILY_GLOBAL_LIMIT": "600"
+  },
+  "observability": { "enabled": true }
+}

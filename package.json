@@ -1,0 +1,28 @@
+{
+  "name": "drape",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-models.mjs",
+    "relay": "node scripts/relay.mjs",
+    "worker:dev": "wrangler dev --local --port 8787",
+    "db:local": "wrangler d1 execute drape --local --file worker/schema.sql",
+    "db:remote": "wrangler d1 execute drape --remote --file worker/schema.sql",
+    "deploy": "npm run build && node scripts/upload-static.mjs && wrangler deploy",
+    "static:local": "node scripts/upload-static.mjs --local"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@vladmandic/human": "^3.3.6",
+    "preact": "^11.3.0",
+    "typescript": "^7.0.2",
+    "undici": "^8.14.1",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1"
+  }
+}

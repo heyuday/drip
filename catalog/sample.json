@@ -1,0 +1,18 @@
+[
+ {"id":"t-stuntman","title":"The Stuntman","inspo":"Cliff Booth, Once Upon a Time in Hollywood","gender":"men","categories":["iconic","casual"],"seasons":["summer"],
+  "outfit_prompt":"open short-sleeve Hawaiian shirt in mustard yellow with a muted red and orange floral print over a plain white crew-neck t-shirt, light-wash straight-leg jeans, brown leather moccasin boots, gold aviator sunglasses",
+  "scenes":["leaning on an old parked car on a sunny Los Angeles street","standing outside a retro diner at golden hour"],
+  "items":[{"kind":"top","name":"Aloha Shirt","brand":"Reyn Spooner","price":110,"url":"https://www.google.com/search?tbm=shop&q=mustard+hawaiian+shirt"},{"kind":"bottom","name":"501 Original Fit Jeans","brand":"Levi's","price":79.5,"url":"https://www.levi.com/US/en_US/search/501"}]},
+ {"id":"t-navy-suit","title":"Boardroom Navy","gender":"men","categories":["formal","office"],"seasons":["fall","winter","spring"],
+  "outfit_prompt":"tailored navy two-piece wool suit, crisp white dress shirt with the top button open and no tie, dark brown leather loafers",
+  "scenes":["standing on the front steps of a brownstone in the early evening","walking across a quiet city crosswalk on an overcast morning"],
+  "items":[{"kind":"suit","name":"Navy Havana Suit","brand":"Suitsupply","price":499,"url":"https://www.google.com/search?tbm=shop&q=suitsupply+navy+havana+suit"}]},
+ {"id":"t-winter-knit","title":"Fireside","gender":"men","categories":["casual","smart-casual"],"seasons":["winter"],
+  "outfit_prompt":"chunky cream cable-knit wool sweater, dark grey wool trousers, brown suede chukka boots, charcoal knit beanie",
+  "scenes":["standing on a snowy park path in soft winter light","outside a wooden cabin with snow on the ground"],
+  "items":[{"kind":"top","name":"Cable Knit Sweater","brand":"J.Crew","price":128,"url":"https://www.google.com/search?tbm=shop&q=jcrew+cable+knit+sweater"}]},
+ {"id":"t-street","title":"Off Duty","gender":"men","categories":["streetwear","casual"],"seasons":["spring","fall"],
+  "outfit_prompt":"oversized heather grey hoodie, olive cargo pants, white low-top leather sneakers, black baseball cap",
+  "scenes":["on a city sidewalk next to a coffee shop","in front of a graffiti wall on a bright afternoon"],
+  "items":[{"kind":"top","name":"Hoodie","brand":"Uniqlo","price":49.9,"url":"https://www.google.com/search?tbm=shop&q=uniqlo+hoodie"}]}
+]
